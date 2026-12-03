@@ -13,7 +13,7 @@ Throughout, `%GAME%` = the folder containing `GTAIV.exe` (reference: `D:\Games\G
 3. Back up the clean folder.
 4. Verify `GTAIV.exe` is 28,225,536 bytes / FileVersion `1.2.0.59`.
 
-Do not install a downgrade, a crack, or a "repack" over this. The build is CE-specific.
+Do not install a downgrade or a third-party repack over this. The build is CE-specific.
 
 ---
 

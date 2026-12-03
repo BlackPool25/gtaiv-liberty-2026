@@ -67,3 +67,7 @@ This build is a composition of other people's work. The authors below are credit
 - Documentation: **CC BY-NC-SA 4.0**.
 - PowerShell scripts: **MIT**.
 - Config files: property of their respective mod authors, included as reference copies under their original licences.
+
+## Corrections and takedowns
+
+If you are an author and want a config or quoted excerpt removed, or if a version/source is wrong, open an issue on the repository. Changes are made on request; the goal is an accurate, credited reference, not redistribution.

@@ -1,12 +1,12 @@
 GTA IV 1.2.0.59 - "Liberty 2026" build
 =====================================
 
-Base: clean SteamRIP 1.2.0.59 (GTAIV.exe 28,225,536 bytes, FileVersion 1.2.0.59)
+Base: clean Steam install 1.2.0.59 (GTAIV.exe 28,225,536 bytes, FileVersion 1.2.0.59)
 Pack: Gillian's Liberty Drag-and-Drop - Faithful Complete Edition
       SHA512 08229e7a...b7f5d8 (23.11.2026 hotfix, hash matches the guide)
 Path: D:\Games\GTAIV-1.2.0.59
-Downloads: D:\GTA4 Mods\downloads\  (see INVENTORY.md)
-Plan: D:\GTA4 Mods\GTAIV-1.2.0.59-BUILD-PLAN.md
+Downloads: kept outside the game folder (see the guide's archive page)
+Plan: build notes in this folder
 
 Already applied:
 - Pack extracted over the clean game (28.1 GB total, 6,176 files)
@@ -28,7 +28,7 @@ Already applied:
 - Snapshot: _BUILD\snapshots\gate1-core-visual\
 - Boot test: _BUILD\BOOT-TEST-1.md
 
-ALREADY DOWNLOADED (validated, stored in D:\GTA4 Mods\downloads\):
+ALREADY DOWNLOADED (validated, kept outside the game folder):
   Core:
   - FusionFix 5.1.2, DLSS-IV 1.1.1, SISCO 1.0.8, SHDN 1.7.1.8
   - Gunplay 1.4, VI HUD 1.0.3, iFruit 1.2.3
