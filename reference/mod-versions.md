@@ -27,13 +27,13 @@ Versions are taken from the running logs, config headers, or the mod's own files
 | Proper Cover and Drive-By | not recorded | file present, Nexus 1608 |
 | Dynamic Scenarios | 1 | Nexus 1601 |
 | Stop Right There | not recorded | file present, Nexus 1538 |
-| Greet Taunt Rob | not recorded | file present |
-| ChopShop | not recorded | file present |
+| Greet Taunt Rob | 1 | Nexus 1530 |
+| ChopShop | not recorded | Nexus 1595 |
 | LootDrop | not recorded | file present |
 | Fistfight Randomizer | not recorded | file present |
-| VRegen | not recorded | file present |
-| Wardrobe Van | not recorded | file present |
-| MoveImprove | not recorded | `IVSDKDotNet\scripts` |
+| VRegen | 1.2 | Nexus 1706 |
+| Wardrobe Van | not recorded | Enhanced Wardrobe, Nexus 1698 |
+| MoveImprove | 2.5 | GitHub LotsofEds/MoveImproveIV-SDK |
 | Modern Dynamic Camera | 1.0 | build notes; disabled |
 | ReShade | not recorded (`ReShade32.dll` 4,398,080 B) | `ReShade32.json` Vulkan layer manifest |
 | RealityIV | 1.2.2 | build notes; disabled |
