@@ -1,0 +1,233 @@
+# 06 — UI, weapons and HUD
+
+## The important wiring fact
+
+There are **two** weapon wheels installed, but only one is live:
+
+| Mod | `EnableWeaponWheel` | Role |
+|---|---|---|
+| **Gunplay 1.4** | `Gunplay.ini`: `Wheel = 1` | **the weapon wheel you see on Tab / LB** |
+| Liberty Loadout 0.21 | `EnableWeaponWheel FALSE` | radio wheel, radio icons, flashlight, reticle work |
+
+This is why editing `plugins\LibertyLoadout\themes\Liberty.ini` does not change the weapon-wheel artwork: **Liberty Loadout is not drawing it.** Its theme controls the **radio wheel** and the reticle/flashlight visuals. If you want a different weapon wheel, edit **Gunplay** (or use `VI HUD`'s radio wheel), not Liberty.
+
+Gunplay's wheel:
+
+- hold **Tab** (~250 ms) to open, aim with the mouse, release to equip
+- tap **Tab** to holster / re-draw
+- **Q** switches to the ITEMS tab (armour, med kits, hat/glasses, flashlight)
+- number keys 1/2 use quick items
+- controller: hold **LB**, aim with the right stick, release to equip
+
+---
+
+## Gunplay 1.4
+
+Source: <https://www.nexusmods.com/gta4/mods/1790>
+
+Live `scripts\Gunplay.ini`:
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `Camera` | 0 | game's aim camera (not the closer over-shoulder one) |
+| `Reticle` | 1 | GTA 6-style reticles |
+| `IdleDot` | 1 | dot while a gun is out |
+| `HitMarkers` | 1 | hit/put-down/kill ticks |
+| `ShotKick` | 0 | no camera kick per shot |
+| `KillCam` | 1 | slow-motion fight-ending kill |
+| `Focus` | 1 | slow-motion ability |
+| `Vitals` | 1 | lethal/disabling spots in Focus |
+| `VitalShots` | 1 | head/heart kill, arm disarm, leg drop |
+| `Bars` | 1 | health + Focus bars |
+| `Wheel` | 1 | weapon wheel on Tab/LB |
+| `Items` | 1 | ITEMS tab + quick slots |
+| `ShoulderMirror` | 1 | real mirrored shoulder switch with `GunplayMirror.asi` |
+| `LockOn` | 0 | free aim (shots go to the reticle) |
+| `FocusKey` | 20 | Caps Lock |
+| `FocusSpeed` | 0.35 | game speed in Focus |
+| `FocusSeconds` | 6 | full bar duration |
+| `WheelKey` | 9 | Tab |
+| `TabKey` | 81 | Q (weapons ↔ items) |
+| `WheelSpeed` | 0.12 | game speed while wheel open |
+| `WheelHold` | 0.25 | hold time before it opens |
+| `ItemMax` | 2 | med kits / armour carried |
+| `TorchRange` / `TorchPower` | 10 / 10 | flashlight |
+| `AimDolly` / `RifleDolly` / `FocusDolly` | -0.75 / -0.30 / -0.21 | aim camera offsets |
+| `AimFov` / `FocusFov` | 1.0 / 0.92 | aim zoom |
+| `KillCamChance` | 0.15 | mid-fight chance |
+| `ReticleScale` | 1.0 | reticle size |
+
+`GunplayMirror.asi` sits in the game root, not `plugins\`.
+
+---
+
+## Liberty Loadout 0.21.0
+
+Source: <https://www.nexusmods.com/gta4/mods/1226>
+
+Live `plugins\LibertyLoadout.ini`:
+
+| Key | Value |
+|---|---|
+| `Theme` | `Liberty` |
+| `EnableWeaponWheel` | **FALSE** |
+| `EnableRadioWheel` | **TRUE** |
+| `KeyboardWheelKey` / `RadioWheelKey` | `9` (Tab) |
+| `WeaponWheelControllerButton` | `LB` |
+| `SettingsMenuKey` | `119` (F8) |
+| `WatchSettingsFiles` | `TRUE` |
+
+### Theme values (`plugins\LibertyLoadout\themes\Liberty.ini`)
+
+The Liberty theme was restyled to a larger, flatter, modern ring:
+
+| Key | Value |
+|---|---|
+| `WheelOuterRadius` | 240 |
+| `WheelInnerRadius` | 104 |
+| `WheelSegmentGap` | 1.60 |
+| `WedgeRed/Green/Blue` | 70 / 78 / 92 |
+| `WedgeOpacity` | 0.80 |
+| `WedgeOutlineWidth` | 4 |
+| `WedgeOutlineUsesAccent` | TRUE |
+| `WedgeOutlineOuterAlpha` | 220 |
+| `HighlightOpacityInner` | 1.00 |
+| `RimAlpha` | 0 |
+| `OuterTrackWidth` | 0 |
+| `WeaponIconSize` | 40 |
+| `WeaponIcons` | HD |
+| `CenterTextScale` | 1.60 |
+| `TintAlpha` | 190 |
+| `WeaponAccentRed/Green/Blue` | 80 / 160 / 255 |
+
+These affect the **radio wheel** and Liberty's own overlays. The blue accent keys (`WedgeOutlineUsesAccent`, `WeaponAccent*`) are not applied by 0.21 on this build; the log shows them missing from `[settings-reload]`.
+
+### Known menu bug
+
+`SettingsMenuKey` is F8, but pressing it gives:
+
+```
+[settings-menu] cannot open blocked=none
+[crash] 0xC0000005 ... module=...+0x2E60
+```
+
+The menu refuses to open even in a clean session and logs a crash inside the mod. This is a 0.21.0 bug on this install. Every setting is a text key and the file watcher applies edits live, so the menu is not required.
+
+---
+
+## iFruit Phone 1.2.3
+
+Source: <https://www.nexusmods.com/gta4/mods/1782>
+
+Files:
+
+```
+iFruitRT.asi
+scripts\iFruitOS.cs
+scripts\iFruitGal.bin
+scripts\iFruitStock\
+update\ModernPhone\IV\ModernPhone.img
+update\pc\textures\ifruit_*.wtd
+rtx_comp\   (only for RTX Remix)
+```
+
+Controls:
+
+- **Up arrow / D-pad up** — phone out
+- arrows / D-pad — navigate
+- **Enter / A** — open
+- **Backspace / B** — back
+- **F2** — record a clip for the Editor
+- Maps: hold arrows / right stick to move, **Q/E or LB/RB** zoom, Enter pin, type/Y search, X ends route
+- Camera: mouse/right stick aim, Up/Down zoom, Left/Right selfie, Enter shoot
+- Photos saved to `%GAME%\iFruit Photos\`
+
+The Bank app needs VI HUD 1.0+; with the VI HUD scripts disabled, the bank shows "not available" (expected).
+
+---
+
+## VI HUD 1.0.3 — installed, scripts off
+
+Source: <https://www.nexusmods.com/gta4/mods/1798>
+
+Present:
+
+```
+VIMinimap.asi
+VIMinimap\
+update\pc\textures\vihud.wtd
+update\pc\textures\viextras.wtd
+```
+
+Disabled by renaming to `.off`:
+
+```
+scripts\VIHud.cs.off
+scripts\VIMinimap.cs.off
+scripts\VIBank.cs.off
+scripts\VIExtras.cs.off
+scripts\VIFuel.cs.off
+scripts\VIOptions.cs.off
+scripts\VIPolice.cs.off
+scripts\VIRadio.cs.off
+scripts\VISkills.cs.off
+```
+
+`VIMinimap.asi` still loads. If you want the full VI HUD, rename the scripts back **one at a time** and watch `ScriptHookDotNet.log`; the script layer is the part that was unstable, not the minimap plugin.
+
+The VI HUD config files are kept in `configs/scripts/` for reference.
+
+---
+
+## HD weapons
+
+**Complete Edition HD Weapons Pack 1.0.0** — <https://www.nexusmods.com/gta4/mods/967>
+
+```
+update\pc\models\cdimages\weapons.img
+update\pc\textures\hud.wtd
+update\TLAD\pc\textures\hud.wtd
+update\TBoGT\pc\textures\hud.wtd
+```
+
+It replaces the grey weapon/fist icons with colour HD art and updates the HUD weapon icons.
+
+**Conflict:** delete or rename
+
+```
+update\4 Higher Resolution Misc Pack\weapons_HQspec -deleteifyouhaveweaponmods.img
+```
+
+if it is present. The file name is the pack author's instruction.
+
+> openrage reports 15 WTDs in the HD pack as `corrupt deflate`. This is a false positive: the archive has the full 159 resources and the game reads the textures. Do not "repair" it with texfury.
+
+---
+
+## Plates, speedometer, FPS
+
+| Item | Files | Notes |
+|---|---|---|
+| Liberty City Plates | `plugins\LibertyCityPlates.asi`, `.txt`, `update\5b ...\*.img` | city-specific plates |
+| Speedometer | `scripts\SpeedoMeter.net.dll`, `.ini`, `textures\speedometer\` | HUD speedo |
+| FPS counter | `scripts\FpsCounter.cs` | top-left, scale 0.26 |
+| Weapon Recoil | `scripts\WeaponRecoil.net.dll`, `.ini` | recoil/accuracy |
+
+`WeaponRecoil.ini` live highlights: universal multiplier 0.75, recoil amount 0.85, shotgun multiplier 9, camera shake 0.5, vehicle shake 0.08, burst pitch ceiling 10, burst reset 350 ms, drive-by accuracy 1.2.
+
+---
+
+## Keybinds summary
+
+| Key | Action |
+|---|---|
+| **Tab** (hold) | Gunplay weapon wheel; tap holster |
+| **Q** (wheel open) | ITEMS tab |
+| **Caps Lock** | Focus |
+| **E** (aiming) | shoulder swap (Proper Cover) |
+| **Up arrow** | iFruit |
+| **F2** | iFruit video record |
+| **Ctrl+F7** | Project Thunder menu |
+| **F4** | IV-SDK console |
+| **Ctrl+F11** | reload IV-SDK scripts |
+| **F8** | Liberty Loadout settings menu (currently broken) |

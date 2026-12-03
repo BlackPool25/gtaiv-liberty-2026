@@ -1,0 +1,21 @@
+# Logs, backups and local state
+*.log
+*.bak
+*.bak2
+*.prev.log
+_BUILD/
+CrashDumps/
+Savefiles/
+iFruit Photos/
+Caches/
+
+# Build/test output
+*.tmp
+*.zip
+*.7z
+*.rar
+Thumbs.db
+desktop.ini
+
+# Local overrides
+local/

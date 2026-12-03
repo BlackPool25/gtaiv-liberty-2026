@@ -1,0 +1,62 @@
+# Wardrobe Van settings. One setting per line: Key=Value. Lines starting with # are ignored.
+# Changes are picked up while the game runs (within a few seconds).
+
+# How the controller buttons are shown on the wardrobe screen:
+#   FusionFix = draw FusionFix's controller icons (falls back to Popup if FusionFix is not installed)
+#   Popup     = the small text pop-up window
+#   None      = hide the controller help
+ControlsDisplay=FusionFix
+# Size multiplier for the label text next to the FusionFix icons.
+ControlsTextScale=1.0
+
+# Brightness multiplier of the warm lights shown while the wardrobe is open (1.0 = default).
+LightBrightness=1.0
+
+# Price range per category as Min-Max. Each item gets a price in this range that changes every in-game day.
+# Hair, hands, head and face are always free.
+Price.UpperBody=140-280
+Price.LowerBody=140-280
+Price.Feet=105-210
+Price.Props=55-110
+Price.Extras=70-140
+
+# How many colour variants to list for each hat/glasses model. The game cannot report the real count, so extra entries just look the same.
+PropTextureVariants=10
+
+# 1 = model and variant numbers in the menu start at 0 (matching the game's own indexes). 0 = start at 1.
+StartNumbersAtZero=0
+
+# If a hat/glasses slot lists too few models, force its model count here (slot 0 = hats, 1 = glasses). 0 = detect automatically.
+PropCount.0=0
+PropCount.1=0
+
+# Prices are multiplied by this while the van dealers are angry at you.
+HostilePriceMultiplier=2.25
+
+# Cash each van dealer carries (Min-Max).
+DealerCash=25-200
+
+# 1 = write DebugLog.txt (outfit freeze/restore events) next to this file, and F9 moves the wardrobe van to another location. Leave 0 unless asked.
+DebugLog=0
+
+# 1 = the clothes (and props) you were wearing are put back after you die or get busted, once the screen fades back in. 0 = leave it to the game.
+KeepOutfitAfterDeath=1
+
+# TLAD only: keep your outfit during missions and cutscenes using the player ped. May override required clothing. 0 = let missions change it.
+KeepOutfitDuringMissionsTLAD=1
+
+# 1 = this script replaces the game's safehouse wardrobes. 0 = the original wardrobes stay untouched (vans and CustomSpots.txt still work).
+EnableSafehouseWardrobes=1
+
+# 1 = the wardrobe vans spawn. 0 = no vans, dealers or van blips (safehouse wardrobes and CustomSpots.txt still work).
+EnableVans=1
+
+# 1 = the script stays inactive (no prompts, blips or menus) while a mission is running. Cutscenes and screen fades always pause it.
+DisableDuringMissions=1
+
+# 1 = also learn unknown safehouse wardrobe spots automatically, but only while you stand inside the interior on foot.
+# Learned spots are saved to WardrobeSpots.txt (delete a line there to remove a wrong one). 0 = only use that file as it is.
+AutoLearnWardrobeSpots=0
+
+# 1 = show a map icon for each Tailor in CustomSpots.txt (only when you are nearby), 0 = no icons.
+TailorBlips=1
