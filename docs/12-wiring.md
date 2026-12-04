@@ -94,8 +94,9 @@ Two mods can bind the same key. The active owner:
 
 | Input | Owner | Evidence |
 |---|---|---|
-| Tab / LB (weapon wheel) | Gunplay | `Gunplay.ini` `Wheel = 1`; Liberty `EnableWeaponWheel FALSE` |
+| Tab / LB (weapon wheel) | Liberty Loadout | `EnableWeaponWheel TRUE`, `Theme Modern`; Gunplay `WheelKey` moved to F6 |
 | Tab / LB (radio wheel) | Liberty Loadout | `EnableRadioWheel TRUE` |
+| F6 / R3 (items wheel) | Gunplay | `WheelKey = 117`, `PadWheel = 0x0080` |
 | Caps Lock | Gunplay Focus | `FocusKey = 20` |
 | Q in a car | Liberty Loadout radio wheel / Gunplay items | context-dependent |
 | E while aiming | Proper Cover shoulder swap | `ProperCoverandDrive-By.ini` |

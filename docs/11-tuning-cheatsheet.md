@@ -48,15 +48,16 @@ See [04-driving.md](04-driving.md) for the symptom → knob table.
 
 | Want | File | Key |
 |---|---|---|
-| weapon wheel behaviour | `scripts\Gunplay.ini` | `Wheel`, `WheelHold`, `WheelSpeed` |
+| weapon wheel (Tab/LB) | `plugins\LibertyLoadout.ini` + `themes\Modern.ini` | `Theme`, `EnableWeaponWheel`, radius, colours, `WeaponIcons` |
+| items wheel (F6/R3) | `scripts\Gunplay.ini` | `Wheel`, `WheelKey`, `PadWheel`, `Items` |
 | reticles / hit markers | `scripts\Gunplay.ini` | `Reticle`, `HitMarkers`, `IdleDot` |
 | Focus | `scripts\Gunplay.ini` | `Focus`, `FocusKey`, `FocusSeconds` |
 | item slots | `scripts\Gunplay.ini` | `Items`, `ItemMax` |
 | aim camera | `scripts\Gunplay.ini` | `Camera`, `AimDolly`, `RifleDolly`, `AimFov` |
-| **radio wheel** look | `plugins\LibertyLoadout\themes\Liberty.ini` | radius, wedge colours, icons |
-| **weapon wheel** look | Gunplay theme/art | **not** Liberty Loadout |
-| radio wheel on/off | `plugins\LibertyLoadout.ini` | `EnableRadioWheel` |
-| weapon wheel on/off | same | `EnableWeaponWheel` (keep FALSE) |
+| **weapon wheel** look | `plugins\LibertyLoadout\themes\Modern.ini` | radius, wedge colours, icons |
+| radio wheel look | same | same theme |
+| weapon wheel on/off | `plugins\LibertyLoadout.ini` | `EnableWeaponWheel` |
+| radio wheel on/off | same | `EnableRadioWheel` |
 | phone | `scripts\iFruitOS.cs` | built-in; no INI |
 | speedometer | `scripts\SpeedoMeter.ini` | position, colours, units |
 | recoil | `scripts\WeaponRecoil.ini` | multipliers, accuracy |
@@ -105,7 +106,8 @@ See [04-driving.md](04-driving.md) for the symptom → knob table.
 
 | Key | Action |
 |---|---|
-| Tab (hold) | Gunplay weapon wheel |
+| Tab (hold) | Liberty weapon wheel |
+| F6 / R3 | Gunplay items wheel |
 | Tab (tap) | holster |
 | Q (wheel open) | items tab |
 | Caps Lock | Focus |

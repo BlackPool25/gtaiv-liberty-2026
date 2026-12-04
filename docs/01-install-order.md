@@ -171,7 +171,7 @@ Source: <https://www.nexusmods.com/gta4/mods/1226>
 | `LibertyLoadout.ini` | `%GAME%\plugins\` |
 | `LibertyLoadout\` | `%GAME%\plugins\` |
 
-> In this build `EnableWeaponWheel FALSE`: **Gunplay** owns the weapon wheel. Liberty Loadout provides the **radio wheel**, radio icons, flashlight and reticle work.
+> In this build `EnableWeaponWheel TRUE`, `Theme Modern`, `WeaponIcons Color`: **Liberty Loadout** owns the weapon wheel on Tab/LB. Gunplay's items wheel moved to F6/R3 so armour/med kits/flashlight are still available.
 
 ### 4.3 iFruit Phone 1.2.3
 

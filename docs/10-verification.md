@@ -95,24 +95,25 @@ Do this once after a rebuild, in a **new game** or a safehouse save.
 |---|---|---|
 | 1 | Main menu → new game | reaches gameplay, no freeze |
 | 2 | Wait 60 s in traffic | no crash, textures resolve |
-| 3 | Hold Tab | Gunplay wheel opens; release equips |
+| 3 | Hold Tab | Liberty GTA V wheel opens; release equips |
 | 4 | Tap Tab | holster / re-draw |
-| 5 | Aim + Caps Lock | Focus slows time; vitals show |
-| 6 | Hold Q in a car | Liberty Loadout radio wheel opens |
-| 7 | Up arrow | iFruit opens; Maps sets a route |
-| 8 | Drive a sedan | planted, no float; brakes build |
-| 9 | Drive a sports car | rotates a little, then grips |
-| 10 | Hit a curb / bump at speed | no launch, no instant spin |
-| 11 | Handbrake turn | rear rotates, car catches |
-| 12 | Night + rain | droplets, streetlights, no black sky |
-| 13 | Ctrl+F7 → storm | bolt flashes, thunder is directional and not muffled |
-| 14 | Buy a car at Grotti (**E**, **Shift+E**) | price shows, purchase completes, wanted star clears |
-| 15 | Press **P**, then reload | personal vehicle blip; car returns at its saved spot |
-| 16 | Ride an NRG900 | turns and leans; sport-bike engine note |
-| 17 | Ride a PCJ | turns; classic street-bike note |
-| 18 | Save and reload | scripts reload, no crash |
-| 19 | Check `ScriptHookDotNet.log` | 16 scripts started (15 + PersonalVehicle) |
-| 20 | Kill several peds, then hold Tab/LB | wheel appears immediately and stays |
+| 5 | F6 / R3 | Gunplay items wheel opens |
+| 6 | Aim + Caps Lock | Focus slows time; vitals show |
+| 7 | Hold Q in a car | Liberty Loadout radio wheel opens |
+| 8 | Up arrow | iFruit opens; Maps sets a route |
+| 9 | Drive a sedan | planted, no float; brakes build |
+| 10 | Drive a sports car | rotates a little, then grips |
+| 11 | Hit a curb / bump at speed | no launch, no instant spin |
+| 12 | Handbrake turn | rear rotates, car catches |
+| 13 | Night + rain | droplets, streetlights, no black sky |
+| 14 | Ctrl+F7 → storm | bolt flashes, thunder is directional and not muffled |
+| 15 | Buy a car at Grotti (**E**, **Shift+E**) | price shows, purchase completes, wanted star clears |
+| 16 | Press **P**, then reload | personal vehicle blip; car returns at its saved spot |
+| 17 | Ride an NRG900 | turns and leans; sport-bike engine note |
+| 18 | Ride a PCJ | turns; classic street-bike note |
+| 19 | Save and reload | scripts reload, no crash |
+| 20 | Check `ScriptHookDotNet.log` | 16 scripts started (15 + PersonalVehicle) |
+| 21 | Kill several peds, then hold Tab/LB | wheel appears immediately and stays |
 
 ---
 

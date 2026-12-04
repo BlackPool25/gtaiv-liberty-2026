@@ -130,21 +130,26 @@ A bug in Liberty Loadout 0.21.0 on this install. It happens in a clean session, 
 
 ---
 
-## 6. The weapon wheel is Gunplay's, not Liberty Loadout's
+## 6. Weapon wheel ownership (resolved 2026-12-04)
 
-**Symptom**
+**Symptom (historical)**
 
-Editing `Liberty.ini` (ring radius, colours, icons) does not change the weapon wheel.
+Editing `Liberty.ini` (ring radius, colours, icons) did not change the weapon wheel.
 
 **Cause**
 
-`plugins\LibertyLoadout.ini` has `EnableWeaponWheel FALSE`. Gunplay 1.4 has `Wheel = 1` and draws the wheel.
+Until 2026-12-04 Liberty's weapon wheel was off (`EnableWeaponWheel FALSE`) and Gunplay owned Tab/LB. Liberty's theme only affected the radio wheel.
 
-**Fix**
+**Fix applied**
 
-- To restyle the weapon wheel, edit Gunplay's own settings (or replace Gunplay's wheel art).
-- Liberty Loadout's theme controls the **radio wheel**, radio icons, flashlight and reticle overlays.
-- The Liberty theme is still worth keeping; it affects those elements.
+- Liberty Loadout: `EnableWeaponWheel TRUE`, `Theme Modern`, `WeaponIcons Color`; it now owns **Tab/LB** with the GTA V layout.
+- Gunplay: `WheelKey = 117` (F6), `PadWheel = 0x0080` (R3); it keeps the items wheel (armour, med kits, hat/glasses, flashlight, quick slots).
+- `Modern.ini` carries the bold values (240 radius, 0.80 opacity, 40 px, blue accent).
+- Backup: `_BUILD\backup-wheel-gtav-20261204-103231`.
+
+**Revert**
+
+`EnableWeaponWheel FALSE`, `Theme Liberty`, `Gunplay WheelKey = 9`, `PadWheel = 0x0100`.
 
 ---
 

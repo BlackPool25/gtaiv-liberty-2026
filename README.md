@@ -62,12 +62,12 @@ This is the part most mod lists get wrong. These are the **live** states from th
 
 | Component | State | Why |
 |---|---|---|
-| Gunplay 1.4 weapon wheel | **ON** | `Gunplay.ini`: `Wheel = 1` — this is the wheel you see on Tab/LB; `ScanPeds` patched 2026-12-04 |
+| Gunplay 1.4 items wheel | **ON** | `WheelKey = 117` (F6), `PadWheel = 0x0080` (R3); `ScanPeds` patched 2026-12-04 |
 | IV Car Dealers | **ON** | `IVCarDealers.asi` + `car_dealers\` |
 | Personal vehicle | **ON** | `scripts\IV.EFLC_PersonalVehicle.net.dll`; press **P** |
 | Bike engine sounds | **ON** | `1000_racebike` and `600_streetbike` replaced in `streamed_vehicles.rpf` |
-| Liberty Loadout weapon wheel | **OFF** | `EnableWeaponWheel FALSE`; Liberty Loadout is the **radio** wheel + reticle/flashlight |
-| Liberty Loadout radio wheel | **ON** | `EnableRadioWheel TRUE` |
+| Liberty Loadout weapon wheel | **ON** | `EnableWeaponWheel TRUE`, `Theme Modern`, `WeaponIcons Color` — Tab/LB |
+| Liberty Loadout radio wheel | **ON** | `EnableRadioWheel TRUE` — Tab in a car |
 | VI HUD C# scripts (`VIHud`, `VIMinimap.cs`, `VIBank`, …) | **OFF** (`.cs.off`) | `VIMinimap.asi` is still active; the script layer is disabled |
 | Liberty's Shadows 2.1 | **FAILS TO START** | `STARTUP_FAILURE … fusionfix_integration_submit_relay_unrecognized` |
 | ReShade + TrueEnhanced presets | **INSTALLED, NOT ACTIVE** | no ReShade entries in `GTAIV_d3d9.log`; `ReShade.log` empty |

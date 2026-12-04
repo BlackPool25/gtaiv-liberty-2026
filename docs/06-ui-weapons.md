@@ -2,22 +2,21 @@
 
 ## The important wiring fact
 
-There are **two** weapon wheels installed, but only one is live:
+Two wheel systems, now split deliberately:
 
-| Mod | `EnableWeaponWheel` | Role |
+| Mod | Key | Role |
 |---|---|---|
-| **Gunplay 1.4** | `Gunplay.ini`: `Wheel = 1` | **the weapon wheel you see on Tab / LB** |
-| Liberty Loadout 0.21 | `EnableWeaponWheel FALSE` | radio wheel, radio icons, flashlight, reticle work |
+| **Liberty Loadout 0.21** | **Tab / LB** | **weapon wheel — GTA V `Modern` theme, `Color` icons** |
+| **Liberty Loadout 0.21** | Tab in a car | radio wheel |
+| **Gunplay 1.4** | **F6 / R3** | items wheel (armour, med kits, hat/glasses, flashlight, quick slots); reticles/Focus unchanged |
 
-This is why editing `plugins\LibertyLoadout\themes\Liberty.ini` does not change the weapon-wheel artwork: **Liberty Loadout is not drawing it.** Its theme controls the **radio wheel** and the reticle/flashlight visuals. If you want a different weapon wheel, edit **Gunplay** (or use `VI HUD`'s radio wheel), not Liberty.
+**History:** until 2026-12-04 Gunplay owned Tab/LB and Liberty's weapon wheel was disabled (`EnableWeaponWheel FALSE`). That is why editing `Liberty.ini` did not change the wheel — Liberty was not drawing it. The wheel was switched on 2026-12-04: `EnableWeaponWheel TRUE`, `Theme Modern`, `WeaponIcons Color`; Gunplay moved to F6/R3 so its ITEMS tab is still available.
 
-Gunplay's wheel:
+Controls:
 
-- hold **Tab** (~250 ms) to open, aim with the mouse, release to equip
-- tap **Tab** to holster / re-draw
-- **Q** switches to the ITEMS tab (armour, med kits, hat/glasses, flashlight)
-- number keys 1/2 use quick items
-- controller: hold **LB**, aim with the right stick, release to equip
+- **Tab / LB** — Liberty weapon wheel (hold, aim, release)
+- **F6 / R3** — Gunplay items wheel (armour, med kits, hat/glasses, flashlight, weapon fallback)
+- **Q** — switch tabs inside Gunplay's F6 wheel
 
 ---
 
@@ -39,15 +38,16 @@ Live `scripts\Gunplay.ini`:
 | `Vitals` | 1 | lethal/disabling spots in Focus |
 | `VitalShots` | 1 | head/heart kill, arm disarm, leg drop |
 | `Bars` | 1 | health + Focus bars |
-| `Wheel` | 1 | weapon wheel on Tab/LB |
+| `Wheel` | 1 | items wheel on F6/R3 |
 | `Items` | 1 | ITEMS tab + quick slots |
 | `ShoulderMirror` | 1 | real mirrored shoulder switch with `GunplayMirror.asi` |
 | `LockOn` | 0 | free aim (shots go to the reticle) |
 | `FocusKey` | 20 | Caps Lock |
 | `FocusSpeed` | 0.35 | game speed in Focus |
 | `FocusSeconds` | 6 | full bar duration |
-| `WheelKey` | 9 | Tab |
-| `TabKey` | 81 | Q (weapons ↔ items) |
+| `WheelKey` | 117 | F6 |
+| `PadWheel` | 0x0080 | R3 (right-stick click) |
+| `TabKey` | 81 | Q (weapons ↔ items inside the wheel) |
 | `WheelSpeed` | 0.12 | game speed while wheel open |
 | `WheelHold` | 0.25 | hold time before it opens |
 | `ItemMax` | 2 | med kits / armour carried |
@@ -76,17 +76,17 @@ Live `plugins\LibertyLoadout.ini`:
 
 | Key | Value |
 |---|---|
-| `Theme` | `Liberty` |
-| `EnableWeaponWheel` | **FALSE** |
+| `Theme` | `Modern` |
+| `EnableWeaponWheel` | **TRUE** |
 | `EnableRadioWheel` | **TRUE** |
 | `KeyboardWheelKey` / `RadioWheelKey` | `9` (Tab) |
 | `WeaponWheelControllerButton` | `LB` |
 | `SettingsMenuKey` | `119` (F8) |
 | `WatchSettingsFiles` | `TRUE` |
 
-### Theme values (`plugins\LibertyLoadout\themes\Liberty.ini`)
+### Theme values (`plugins\LibertyLoadout\themes\Modern.ini`)
 
-The Liberty theme was restyled to a larger, flatter, modern ring:
+The GTA V layout (`Modern`) carries the bold restyle:
 
 | Key | Value |
 |---|---|
@@ -102,12 +102,16 @@ The Liberty theme was restyled to a larger, flatter, modern ring:
 | `RimAlpha` | 0 |
 | `OuterTrackWidth` | 0 |
 | `WeaponIconSize` | 40 |
-| `WeaponIcons` | HD |
+| `WeaponIcons` | **Color** |
+| `CustomWeaponIconsFallback` | Color |
 | `CenterTextScale` | 1.60 |
 | `TintAlpha` | 190 |
+| `WedgeCornerRadius` | 10 |
 | `WeaponAccentRed/Green/Blue` | 80 / 160 / 255 |
 
-These affect the **radio wheel** and Liberty's own overlays. The blue accent keys (`WedgeOutlineUsesAccent`, `WeaponAccent*`) are not applied by 0.21 on this build; the log shows them missing from `[settings-reload]`.
+`Liberty.ini` is kept as the classic-layout restyle/backup.
+
+These affect the **weapon wheel** and the **radio wheel**. The blue accent keys (`WedgeOutlineUsesAccent`, `WeaponAccent*`) have not appeared in the `[settings-reload]` applied list on 0.21, so the outline may stay grey even with them set.
 
 ### Known menu bug
 
@@ -228,8 +232,9 @@ if it is present. The file name is the pack author's instruction.
 
 | Key | Action |
 |---|---|
-| **Tab** (hold) | Gunplay weapon wheel; tap holster |
-| **Q** (wheel open) | ITEMS tab |
+| **Tab** (hold) | Liberty weapon wheel (GTA V `Modern`); tap holster |
+| **F6 / R3** | Gunplay items wheel |
+| **Q** (Gunplay wheel open) | ITEMS tab |
 | **Caps Lock** | Focus |
 | **E** (aiming) | shoulder swap (Proper Cover) |
 | **Up arrow** | iFruit |

@@ -103,9 +103,12 @@ Write-Host "UI and weapons" -ForegroundColor Cyan
 Test-File "plugins\LibertyLoadout.asi" 100000 "Liberty Loadout"
 Test-File "scripts\Gunplay.cs" 50000 "Gunplay"
 Test-File "scripts\iFruitOS.cs" 100000 "iFruit"
-Test-ConfigValue "plugins\LibertyLoadout.ini" "^\s*EnableWeaponWheel\s+FALSE\b" "Liberty weapon wheel off"
+Test-ConfigValue "plugins\LibertyLoadout.ini" "^\s*EnableWeaponWheel\s+TRUE\b" "Liberty weapon wheel on"
+Test-ConfigValue "plugins\LibertyLoadout.ini" "^\s*Theme\s+Modern\b" "Liberty GTA V theme"
 Test-ConfigValue "plugins\LibertyLoadout.ini" "^\s*EnableRadioWheel\s+TRUE\b" "Liberty radio wheel on"
-Test-ConfigValue "scripts\Gunplay.ini" "^\s*Wheel\s*=\s*1\b" "Gunplay weapon wheel on"
+Test-ConfigValue "plugins\LibertyLoadout\themes\Modern.ini" "^\s*WeaponIcons\s+Color\b" "GTA V color icons"
+Test-ConfigValue "scripts\Gunplay.ini" "^\s*Wheel\s*=\s*1\b" "Gunplay items wheel on"
+Test-ConfigValue "scripts\Gunplay.ini" "^\s*WheelKey\s*=\s*117\b" "Gunplay items wheel F6"
 
 Write-Host "Personal vehicles" -ForegroundColor Cyan
 Test-File "IVCarDealers.asi" 100000 "IV Car Dealers"

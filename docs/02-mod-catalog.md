@@ -59,8 +59,8 @@ Every component in the build, with the path it occupies, its config, and whether
 
 | Mod | Version | Author / source | Purpose | Install path | Config | Status |
 |---|---|---|---|---|---|---|
-| Gunplay | **1.4** | Deezyyyy · <https://www.nexusmods.com/gta4/mods/1790> | GTA 6-style reticles, weapon wheel, Focus, kill cam, items | `%GAME%\scripts\Gunplay.cs`, `%GAME%\GunplayMirror.asi` | `scripts\Gunplay.ini` | **active — owns the weapon wheel** |
-| Liberty Loadout | **0.21.0** | Delusional94 · <https://www.nexusmods.com/gta4/mods/1226> | radio wheel, radio icons, flashlight, reticle | `%GAME%\plugins\LibertyLoadout.asi` + folder | `plugins\LibertyLoadout.ini`, `themes\Liberty.ini` | active; **weapon wheel off** |
+| Gunplay | **1.4** | Deezyyyy - <https://www.nexusmods.com/gta4/mods/1790> | GTA 6-style reticles, Focus, kill cam, items wheel | `%GAME%\scripts\Gunplay.cs`, `%GAME%\GunplayMirror.asi` | `scripts\Gunplay.ini` | active; **items wheel on F6/R3** |
+| Liberty Loadout | **0.21.0** | Delusional94 - <https://www.nexusmods.com/gta4/mods/1226> | **GTA V weapon wheel**, radio wheel, radio icons, flashlight, reticle | `%GAME%\plugins\LibertyLoadout.asi` + folder | `plugins\LibertyLoadout.ini`, `themes\Modern.ini` | active; **weapon wheel on (Modern/Color)** |
 | iFruit Phone | **1.2.3** | itsdeeezy · <https://www.nexusmods.com/gta4/mods/1782> | modern working phone | `%GAME%\iFruitRT.asi`, `scripts\iFruitOS.cs`, `iFruitGal.bin`, `iFruitStock\`, `update\ModernPhone\`, `update\pc\textures\ifruit_*` | built-in | active |
 | VI HUD | **1.0.3** | Deezyyyy · <https://www.nexusmods.com/gta4/mods/1798> | GTA VI-style HUD, 3D minimap, fuel/bank | `%GAME%\VIMinimap.asi`, `VIMinimap\`, `update\pc\textures\vihud.wtd` | `scripts\VI*.ini` | **scripts off**; `VIMinimap.asi` active |
 | HD Weapons Pack | **1.0.0** | Shukhan · <https://www.nexusmods.com/gta4/mods/967> | coloured HD weapon icons + HUD | `%GAME%\update\pc\models\cdimages\weapons.img`, `update\pc\textures\hud.wtd`, TLAD/TBoGT equivalents | — | active |
