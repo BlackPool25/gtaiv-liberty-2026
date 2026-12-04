@@ -62,7 +62,7 @@ This is the part most mod lists get wrong. These are the **live** states from th
 
 | Component | State | Why |
 |---|---|---|
-| Gunplay 1.4 weapon wheel | **ON** | `Gunplay.ini`: `Wheel = 1` — this is the wheel you see on Tab/LB |
+| Gunplay 1.4 weapon wheel | **ON** | `Gunplay.ini`: `Wheel = 1` — this is the wheel you see on Tab/LB; `ScanPeds` patched 2026-12-04 |
 | IV Car Dealers | **ON** | `IVCarDealers.asi` + `car_dealers\` |
 | Personal vehicle | **ON** | `scripts\IV.EFLC_PersonalVehicle.net.dll`; press **P** |
 | Bike engine sounds | **ON** | `1000_racebike` and `600_streetbike` replaced in `streamed_vehicles.rpf` |

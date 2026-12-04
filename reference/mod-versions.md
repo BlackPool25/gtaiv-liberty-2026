@@ -15,7 +15,7 @@ Versions are taken from the running logs, config headers, or the mod's own files
 | IV-SDK .NET | 2025-06 build | `IVSDKDotNet.asi` 447,488 B; `IVSDK\README.txt` date |
 | Liberty Loadout | 0.21.0 | `LibertyLoadout.log`: `version 0.21.0` |
 | Project Thunder CE | 1.9 | `ProjectThunderCE.log` |
-| Gunplay | 1.4 | `Gunplay.ini` + Nexus 1790 file version |
+| Gunplay | 1.4 + local `ScanPeds` guard | `Gunplay.ini` + Nexus 1790; patch backup `_BUILD\backup-gunplay-wheel-20261204-102812` |
 | iFruit Phone | 1.2.3 | `README.txt` |
 | VI HUD | 1.0.3 | `LICENSES.txt` / Nexus 1798 |
 | HD Weapons Pack | 1.0.0 | Nexus 967 |

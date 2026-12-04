@@ -59,6 +59,13 @@ Live `scripts\Gunplay.ini`:
 
 `GunplayMirror.asi` sits in the game root, not `plugins\`.
 
+### Local wheel patch (2026-12-04)
+
+`Gunplay.cs` was patched at `ScanPeds`: `World.GetPeds` and each ped body are now wrapped in `try/catch`. Before, a ped dying during the scan threw `NonExistingObjectException` and aborted the whole frame **before** `DrawWheel`, so the weapon wheel vanished for the duration of a fight. The scan now skips that tick or that ped and the frame continues to draw.
+
+Backup: `_BUILD\backup-gunplay-wheel-20261204-102812\Gunplay.cs`.
+No INI change; the script recompiles at game start.
+
 ---
 
 ## Liberty Loadout 0.21.0

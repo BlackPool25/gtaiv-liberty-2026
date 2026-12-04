@@ -112,6 +112,7 @@ Do this once after a rebuild, in a **new game** or a safehouse save.
 | 17 | Ride a PCJ | turns; classic street-bike note |
 | 18 | Save and reload | scripts reload, no crash |
 | 19 | Check `ScriptHookDotNet.log` | 16 scripts started (15 + PersonalVehicle) |
+| 20 | Kill several peds, then hold Tab/LB | wheel appears immediately and stays |
 
 ---
 

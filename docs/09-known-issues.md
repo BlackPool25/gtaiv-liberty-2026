@@ -283,6 +283,37 @@ The TLAD/TBoGT bikes were not changed and keep their stock audio.
 
 ---
 
+## 17. Weapon wheel disappears during combat — fixed
+
+**Symptom**
+
+Holding Tab/LB during or just after a fight sometimes drew no wheel for a few seconds, then it came back.
+
+**Cause**
+
+Gunplay's `Frame()` calls `ScanPeds(me)` before `DrawWheel(...)`. `ScanPeds` called `World.GetPeds(mp, 60f)`, which internally reads `Ped.Position`. If a ped is deleted during that call, SHVDN throws `NonExistingObjectException` and the whole `Frame()` aborts — including the wheel draw. `Gunplay.log` showed bursts of:
+
+```
+ERR at 'scan' GTA.NonExistingObjectException
+  at GTA.Ped.get_Position()
+  at GTA.World.GetPeds(...)
+  at Gunplay.ScanPeds(Ped me)
+  at Gunplay.Frame()
+```
+
+An 8-second burst is enough for the wheel to appear "gone for a bit".
+
+**Fix**
+
+`scripts\Gunplay.cs`, `ScanPeds`:
+
+- `World.GetPeds` is wrapped in `try/catch`; a failed scan returns and the frame continues.
+- Each ped body is wrapped in `try/catch`; a ped that dies mid-scan is skipped.
+
+Backup: `_BUILD\backup-gunplay-wheel-20261204-102812\Gunplay.cs`.
+
+This is the weapon wheel only. Liberty Loadout's separate `0xC0000005` at `0x0153A89C` is the radio path and is unchanged.
+
 ## Rollback order
 
 If the game stops booting, remove one thing at a time in this order:
