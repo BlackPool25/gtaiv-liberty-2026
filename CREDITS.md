@@ -47,7 +47,11 @@ This build is a composition of other people's work. The authors below are credit
 - **auto / mortaIman** — Dynamic Scenarios. <https://www.nexusmods.com/gta4/mods/1601>
 - **benzodm** — LocalDentIV. <https://www.nexusmods.com/gta4/mods/1567>
 - **oTalDoJV** — Vehicle Cam Offset IV. <https://www.nexusmods.com/gta4/mods/1417>
-- **TuckerJones** — Proper Cover and Drive-By. <https://www.nexusmods.com/gta4/mods/1608>
+- **TuckerJones** - Proper Cover and Drive-By. <https://www.nexusmods.com/gta4/mods/1608>
+- **SixStarKing** - IV Car Dealers. <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers>
+- **SnakeSwagger** - IV.EFLC_PersonalVehicle. <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/211016-iv-eflc-personalvehicle>
+- **Predrag_Nakic** - NRG900 Sport Sound. <https://www.gtainside.com/en/gta4/mods/192102-nrg900-sport-sound-mod/>
+- **Alester / A.R. Scorpion** - Classic Motorbike Sound (PCJ-600). <https://www.gtainside.com/gta4/bikes/motorcycles/208617-classic-motorbike-sound-pcj-600>
 - **ChopShop, LootDrop, Fistfight Randomizer, VRegen, Wardrobe Van, MoveImprove, Modern Dynamic Camera, Weapon Recoil, Speedometer authors** — credited in their own files.
 
 ## Tools
@@ -56,11 +60,13 @@ This build is a composition of other people's work. The authors below are credit
 - **openrage contributors** — IMG verification.
 - **fastman92** — IMG Console.
 
-## Handling V8
+## Handling V9
 
 - The handling model, generator and documentation in this repo are original work for this build.
 - The physics reasoning is based on public GTA IV `handling.dat` documentation (GTA Wiki, GTAMods Wiki, Grand Theft Wiki, GTACars glossary) and general vehicle-dynamics literature.
 - The stock handling values remain Rockstar's.
+- Bike lean data is derived from the game's own `!` handling section.
+- Bike engine sounds are the work of their authors; see the Gameplay credits above.
 
 ## This repository
 

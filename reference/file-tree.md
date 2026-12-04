@@ -16,6 +16,8 @@ GTAIV-1.2.0.59\
 ├─ RealityIV.asi / RealityIV_*.ini
 ├─ RealityFX.ini / RealityFX.addon32.off
 ├─ LocalDentIV.asi
+├─ IVCarDealers.asi                buy/sell at showrooms
+├─ car_dealers\                    dealers.csv, dealers.conf
 ├─ GunplayMirror.asi
 ├─ iFruitRT.asi
 ├─ IVSDKDotNet.asi / IVSDKDotNetWrapper.dll/xml
@@ -53,6 +55,7 @@ GTAIV-1.2.0.59\
 │  ├─ LootDrop.cs
 │  ├─ FistfightRandomizer.cs
 │  ├─ VRegen.cs
+│  ├─ IV.EFLC_PersonalVehicle.net.dll/.ini   personal vehicle
 │  ├─ WardrobeVanScript_Version2.cs / WardrobeOutfits\
 │  ├─ WeaponRecoil.net.dll / WeaponRecoil.ini
 │  ├─ SpeedoMeter.net.dll / SpeedoMeter.ini / textures\
@@ -71,7 +74,7 @@ GTAIV-1.2.0.59\
 │
 ├─ update\
 │  ├─ common\data\
-│  │  ├─ handling.dat                V8
+│  │  ├─ handling.dat                V9 (cars + bikes)
 │  │  ├─ timecyc.dat / timecycext.dat / visualSettings.dat
 │  │  ├─ vehicles.ide / cargrp.dat / popcycle.dat
 │  │  ├─ gta.dat / default.dat / images registration
@@ -79,7 +82,8 @@ GTAIV-1.2.0.59\
 │  ├─ pc\
 │  │  ├─ models\cdimages\weapons.img, radar.img, playerped.rpf
 │  │  ├─ textures\hud.wtd, gunplay.wtd, fx_rain.wtd, ifruit_*.wtd
-│  │  └─ audio\sfx\RADIO_RESTORATION.rpf, resident.rpf, streamed_vehicles.rpf
+│  │  └─ audio\sfx\RADIO_RESTORATION.rpf, resident.rpf,
+│  │     streamed_vehicles.rpf (NRG/PCJ banks replaced)
 │  ├─ TLAD\common\data\handling.dat, pc\textures\hud.wtd
 │  ├─ TBoGT\common\data\handling.dat, pc\textures\hud.wtd
 │  ├─ GTAIV.EFLC.FusionFix\*.img

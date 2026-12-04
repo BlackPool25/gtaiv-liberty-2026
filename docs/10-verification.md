@@ -62,7 +62,7 @@ A later `brake` line is normal under load. A car budget below ~60 MB means the w
 
 ```
 ScriptHookDotNet v1.7.1.8 BETA
-DONE! 15 valid scripts found!
+DONE! 16 valid scripts found!
 ...successfully started script 'Gunplay'!
 ```
 
@@ -106,8 +106,12 @@ Do this once after a rebuild, in a **new game** or a safehouse save.
 | 11 | Handbrake turn | rear rotates, car catches |
 | 12 | Night + rain | droplets, streetlights, no black sky |
 | 13 | Ctrl+F7 → storm | bolt flashes, thunder is directional and not muffled |
-| 14 | Save and reload | scripts reload, no crash |
-| 15 | Check `ScriptHookDotNet.log` | 15 scripts started |
+| 14 | Buy a car at Grotti (**E**, **Shift+E**) | price shows, purchase completes, wanted star clears |
+| 15 | Press **P**, then reload | personal vehicle blip; car returns at its saved spot |
+| 16 | Ride an NRG900 | turns and leans; sport-bike engine note |
+| 17 | Ride a PCJ | turns; classic street-bike note |
+| 18 | Save and reload | scripts reload, no crash |
+| 19 | Check `ScriptHookDotNet.log` | 16 scripts started (15 + PersonalVehicle) |
 
 ---
 

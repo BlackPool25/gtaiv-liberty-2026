@@ -256,6 +256,31 @@ If the game starts dropping textures after 20–30 minutes, restart it. That is 
 - `[radio-capture] first attempt returned without crashing` — normal.
 - `0 openrage errors` is not required for a mod WTD; the game's loader is more permissive than openrage.
 
+## 14. Bikes were stock in V8
+
+V8 deliberately skipped bikes and restored their stock rows. Stock IV bikes are over-damped, have a late peak slip angle (14–18°) and a stiff front end, which reads as "hard to turn, then skids". V9 gives them their own model and lean data. If a bike still feels wrong, the cause is now the V9 bike profile, not a missing tune — see [14-bikes.md](14-bikes.md).
+
+## 15. Personal vehicle mods
+
+The installed pair is **IV Car Dealers 1.1.0** + **IV.EFLC_PersonalVehicle 1.1.0.3**.
+
+- Do **not** run a second ownership system (Scottyus1, GTAMEN00, LCVS, LastCar) at the same time. Two systems fight over blips, dealership areas and the personal-vehicle slot.
+- **E / Shift + E** are dealership keys. Proper Cover uses **E** only while aiming; the dealership check runs inside a showroom area, so they do not overlap in normal play.
+- **P** is the personal-vehicle key. No other active mod uses it.
+- Buying a car briefly gives a wanted star; the dealer script clears it. Stay in the showroom until you enter the car.
+- If a purchased car disappears, check `ScriptHookDotNet.log` for `IV.EFLC_PersonalVehicle` and confirm the `.net.dll` is in `scripts\`.
+- The personal vehicle is still subject to handling V9 and the 4 GB streaming budget.
+
+## 16. Bike sounds are an RPF edit
+
+The NRG and PCJ engine banks are replaced inside `update\pc\audio\sfx\streamed_vehicles.rpf`. If a bike is silent or the game crashes at audio init:
+
+1. Restore `_BUILD\backup-bikesounds-20261204-073947\streamed_vehicles.rpf`.
+2. Confirm the entry names are lowercase and extensionless (`1000_racebike`, `600_streetbike`).
+3. Re-inject with `openrage put`; do not use SparkIV or texfury on this RPF.
+
+The TLAD/TBoGT bikes were not changed and keep their stock audio.
+
 ---
 
 ## Rollback order

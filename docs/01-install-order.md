@@ -217,6 +217,30 @@ Source: <https://www.nexusmods.com/gta4/mods/1798>
 
 Files are installed (`VIMinimap.asi`, `VIMinimap\`, `update\pc\textures\vihud.wtd`, `viextras.wtd`), but the C# scripts (`VIHud.cs`, `VIMinimap.cs`, `VIBank.cs`, `VIExtras.cs`, …) are renamed `.off` in this build. See [09-known-issues.md](09-known-issues.md) before enabling them.
 
+### 4.7 Personal vehicles
+
+Two small mods, not one big all-in-one:
+
+| File | Destination | Source |
+|---|---|---|
+| `IVCarDealers.asi` | `%GAME%\` | <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers> |
+| `car_dealers\dealers.csv` | `%GAME%\car_dealers\` | same |
+| `car_dealers\dealers.conf` | `%GAME%\car_dealers\` | same |
+| `IV.EFLC_PersonalVehicle.net.dll` | `%GAME%\scripts\` | <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/211016-iv-eflc-personalvehicle> |
+| `IV.EFLC_PersonalVehicle.ini` | `%GAME%\scripts\` | same |
+
+Enable dealership icons and a fair sell rate in `car_dealers\dealers.conf`:
+
+```ini
+price_rate_buy = 1.0
+price_rate_sell = 0.7
+show_icons = true
+```
+
+Controls: **E** to start a deal, **Shift+E** to buy/sell, **Backspace** to bargain, **P** to mark/unmark a personal vehicle.
+
+Details and the upgrade path to Scottyus1's garages: [13-personal-vehicles.md](13-personal-vehicles.md).
+
 ---
 
 ## Phase 5 — Gameplay scripts
@@ -272,9 +296,40 @@ They crash at world build (`GTAIV.exe+0x679651`). See [09-known-issues.md](09-kn
 
 ---
 
-## Phase 7 — Handling V8
+## Phase 6.5 — Bike engine sounds (installed)
 
-1. Copy `scripts\handling-v8.ps1` anywhere.
+Two `.ivaud` banks were replaced in `update\pc\audio\sfx\streamed_vehicles.rpf`:
+
+| Bank | Used by | Mod |
+|---|---|---|
+| `1000_racebike` | NRG900 | NRG900 Sport Sound (Predrag_Nakic) |
+| `600_streetbike` | PCJ | Classic Motorbike Sound (Alester / A.R. Scorpion) |
+
+Back up the RPF first:
+
+```powershell
+Copy-Item "update\pc\audio\sfx\streamed_vehicles.rpf" `
+  "_BUILD\backup-bikesounds-$(Get-Date -Format yyyyMMdd-HHmmss)\streamed_vehicles.rpf"
+```
+
+Inject with openrage:
+
+```powershell
+openrage --game "$GAME" put "1000_racebike.ivaud" `
+  "pc/audio/sfx/streamed_vehicles.rpf/streamed_vehicles/1000_racebike"
+openrage --game "$GAME" put "600_streetbike.ivaud" `
+  "pc/audio/sfx/streamed_vehicles.rpf/streamed_vehicles/600_streetbike"
+```
+
+`openrage` writes into the `update` folder. Verify with `openrage extract` and compare SHA-256.
+
+Details and the mapping table: [14-bikes.md](14-bikes.md).
+
+---
+
+## Phase 7 — Handling V9 (cars and bikes)
+
+1. Copy `scripts\handling-v9.ps1` anywhere.
 2. Ensure the stock files exist:
    - `%GAME%\common\data\handling.dat`
    - `%GAME%\TLAD\common\data\handling.dat`
@@ -282,7 +337,7 @@ They crash at world build (`GTAIV.exe+0x679651`). See [09-known-issues.md](09-kn
 3. Run:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\handling-v8.ps1 -Apply
+powershell -NoProfile -ExecutionPolicy Bypass -File .\handling-v9.ps1 -Apply
 ```
 
 It reads the stock values, writes to:
@@ -293,9 +348,9 @@ It reads the stock values, writes to:
 %GAME%\update\TBoGT\common\data\handling.dat
 ```
 
-and creates `_BUILD\backup-handling-v8-<timestamp>\`.
+and creates `_BUILD\backup-handling-v9-<timestamp>\`.
 
-Details and the tuning model: [04-driving.md](04-driving.md).
+Expected output: **145 rows + 30 lean lines** (cars + bikes). Details and the tuning model: [04-driving.md](04-driving.md) and [14-bikes.md](14-bikes.md).
 
 ---
 

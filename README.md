@@ -6,12 +6,12 @@ The goal is a **vanilla-faithful Liberty City** with modern presentation, modern
 
 | | |
 |---|---|
-| **Snapshot** | 2026-12-03 21:24 (game running) |
+| **Snapshot** | 2026-12-04 07:42 (personal vehicles + V9 bikes installed) |
 | **Game** | GTA IV: The Complete Edition 1.2.0.59 (Steam), 32-bit LAA, 4 GB address space |
 | **Base pack** | Liberty Drag-and-Drop — *Faithful Complete Edition* (23.11.2026 hotfix) |
 | **Hardware** | Ryzen 5 7600 · Radeon RX 7900 GRE 16 GB · 32 GB RAM · 2560×1440 @ 170 Hz |
 | **Renderer** | DXVK 3.1.1 → DLSS-IV 1.1.1 → AMD FSR 4 (Quality) |
-| **Driving** | Custom handling **V8** (this repo) |
+| **Driving** | Custom handling **V9** for cars and bikes (this repo) |
 
 > This repo contains **no game files and no mod binaries**. It contains the list, order, paths, configs, generator scripts and verification steps needed to rebuild the same install from public sources.
 
@@ -27,6 +27,7 @@ The goal is a **vanilla-faithful Liberty City** with modern presentation, modern
 | **Visuals** | Solitude 3 timecycle, VolumetricLights 2.00, IVLodLights, Fusion Rain Droplets |
 | **Weather** | Project Thunder CE 1.9 (toned down), Radio Restoration |
 | **UI / weapons** | Gunplay 1.4 (wheel, reticles, Focus), Liberty Loadout 0.21 (radio wheel), iFruit Phone 1.2.3, HD Weapons Pack 1.0.0, Speedometer, FPS counter |
+| **Personal vehicles** | IV Car Dealers 1.1.0 (buy/sell) + IV.EFLC_PersonalVehicle 1.1.0.3 (own/persist) |
 | **Gameplay** | Dynamic Scenarios, ChopShop, Stop Right There, Greet/Taunt/Rob, LootDrop, Proper Cover & Drive-By, MoveImprove, LocalDentIV, Weapon Recoil |
 | **World** | Liberty Drag-and-Drop texture/map archive: characters, roads, glass, vegetation, graffiti, interiors, pedestrians, city plates, HD map |
 | **Vehicles** | Vanilla models only + texture-only vehicle pack (`5a Vehicle Mods`, ~50 MB) + custom handling V8 |
@@ -39,7 +40,7 @@ The goal is a **vanilla-faithful Liberty City** with modern presentation, modern
 2. **Base archive.** Install *Liberty Drag-and-Drop — Faithful Complete Edition* (23.11.2026 hotfix) over the clean folder. Do not add other packs on top of it yet.
 3. **Overlay mods.** Install the additions in [docs/01-install-order.md](docs/01-install-order.md), in that exact order.
 4. **Configs.** Copy the files from [`configs/`](configs/) to the paths listed in [`configs/README.md`](configs/README.md).
-5. **Driving.** Run [`scripts/handling-v8.ps1`](scripts/handling-v8.ps1) to generate handling V8 for the base game, TLAD and TBoGT.
+5. **Driving.** Run [`scripts/handling-v9.ps1`](scripts/handling-v9.ps1) to generate handling V9 for the base game, TLAD and TBoGT (cars **and** bikes).
 6. **Verify.** Run [`scripts/verify-install.ps1`](scripts/verify-install.ps1), then boot and check the log lines in [docs/10-verification.md](docs/10-verification.md).
 7. **In-game settings.** Apply the display/graphics settings in [docs/03-graphics.md](docs/03-graphics.md).
 
@@ -62,6 +63,9 @@ This is the part most mod lists get wrong. These are the **live** states from th
 | Component | State | Why |
 |---|---|---|
 | Gunplay 1.4 weapon wheel | **ON** | `Gunplay.ini`: `Wheel = 1` — this is the wheel you see on Tab/LB |
+| IV Car Dealers | **ON** | `IVCarDealers.asi` + `car_dealers\` |
+| Personal vehicle | **ON** | `scripts\IV.EFLC_PersonalVehicle.net.dll`; press **P** |
+| Bike engine sounds | **ON** | `1000_racebike` and `600_streetbike` replaced in `streamed_vehicles.rpf` |
 | Liberty Loadout weapon wheel | **OFF** | `EnableWeaponWheel FALSE`; Liberty Loadout is the **radio** wheel + reticle/flashlight |
 | Liberty Loadout radio wheel | **ON** | `EnableRadioWheel TRUE` |
 | VI HUD C# scripts (`VIHud`, `VIMinimap.cs`, `VIBank`, …) | **OFF** (`.cs.off`) | `VIMinimap.asi` is still active; the script layer is disabled |
@@ -87,18 +91,21 @@ Details and evidence: [docs/09-known-issues.md](docs/09-known-issues.md).
 │   ├── 01-install-order.md       step-by-step rebuild
 │   ├── 02-mod-catalog.md         every mod: version, path, source, status
 │   ├── 03-graphics.md            DXVK/DLSS/FusionFix/Solitude/lighting
-│   ├── 04-driving.md             handling V8 model and tuning
-│   ├── 05-audio-weather.md       thunder, rain, radio
+│   ├── 04-driving.md             handling V9 for cars and bikes
+│   ├── 05-audio-weather.md       thunder, rain, radio, bike sounds
 │   ├── 06-ui-weapons.md          Gunplay/Liberty Loadout/iFruit/HUD
 │   ├── 07-gameplay-scripts.md    world & interaction scripts
 │   ├── 08-world-textures.md      update/ packs and memory
 │   ├── 09-known-issues.md        crashes, dead mods, config drift
 │   ├── 10-verification.md        log lines and boot checklist
 │   ├── 11-tuning-cheatsheet.md   where to change what
-│   └── 12-wiring.md              dependency and conflict map
+│   ├── 12-wiring.md              dependency and conflict map
+│   ├── 13-personal-vehicles.md   buying, owning, dealerships, garages
+│   └── 14-bikes.md               bike handling V9 + engine sounds
 ├── configs/                      reference copies, path-mapped
 ├── scripts/
-│   ├── handling-v8.ps1           handling generator
+│   ├── handling-v8.ps1           previous car handling (history)
+│   ├── handling-v9.ps1           current car + bike generator
 │   └── verify-install.ps1        file/config/log checks
 └── reference/
     ├── file-manifest.csv         SHA-256 of active plugins/scripts
@@ -120,4 +127,4 @@ Details and evidence: [docs/09-known-issues.md](docs/09-known-issues.md).
 
 ## Status
 
-This is a **living snapshot**. The machine it documents is still being played and tuned. If you rebuild it, start with the base archive and the overlay order; the configs in `configs/` are the values that were live on 2026-12-03.
+This is a **living snapshot**. The machine it documents is still being played and tuned. If you rebuild it, start with the base archive and the overlay order; the configs in `configs/` are the values that were live on 2026-12-04.

@@ -47,6 +47,8 @@ Every component in the build, with the path it occupies, its config, and whether
 | Liberty's Shadows | **2.1.0** | <https://www.nexusmods.com/gta4/mods/1459> | extra night shadows | `%GAME%\plugins\OnyxOak.ExtraNightShadows.asi` | `plugins\OnyxOak.ExtraNightShadows.ini` | **fails to start** |
 | Project Thunder CE | **1.9** | matiaselebi / ItsClonkAndre · <https://www.nexusmods.com/gta4/mods/1566> | lightning + directional thunder + blackouts | `%GAME%\plugins\ProjectThunderCE.asi`, `ProjectThunderCE\` | `plugins\ProjectThunderCE.ini` | active |
 | Radio Restoration | installed | base pack | restores cut radio songs | `%GAME%\update\pc\audio\sfx\RADIO_RESTORATION.rpf` | — | active |
+| NRG900 Sport Sound | 2023 | Predrag_Nakic · <https://www.gtainside.com/en/gta4/mods/192102-nrg900-sport-sound-mod/> | `1000_racebike` engine bank | `%GAME%\update\pc\audio\sfx\streamed_vehicles.rpf` | — | active |
+| Classic Motorbike Sound (PCJ) | 2025 | Alester / A.R. Scorpion · <https://www.gtainside.com/gta4/bikes/motorcycles/208617-classic-motorbike-sound-pcj-600> | `600_streetbike` engine bank | same RPF | — | active |
 | HQ Chromatic Map | **1.2** | base pack | high-res map/radar | `%GAME%\update\pc\models\cdimages\radar.img`, `frontend_360.wtd` | — | active |
 | Expanded Menu Map Display | 727 | base pack | larger pause-map | `%GAME%\update\common\data\frontend_pc.dat` | — | active |
 | Colored Radio Complete (CE) | installed | base pack | coloured radio HUD | `%GAME%\update\*\pc\textures\radio_hud_*.wtd` | — | active |
@@ -91,11 +93,22 @@ Every component in the build, with the path it occupies, its config, and whether
 
 ---
 
+## Personal vehicles
+
+| Mod | Version | Author / source | Purpose | Install path | Config | Status |
+|---|---|---|---|---|---|---|
+| IV Car Dealers | **1.1.0** | SixStarKing · <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers> | buy/sell at six showrooms | `%GAME%\IVCarDealers.asi`, `%GAME%\car_dealers\` | `car_dealers\dealers.conf` | active |
+| IV.EFLC_PersonalVehicle | **1.1.0.3** | SnakeSwagger · <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/211016-iv-eflc-personalvehicle> | one persistent personal vehicle per protagonist | `%GAME%\scripts\IV.EFLC_PersonalVehicle.net.dll` | `scripts\IV.EFLC_PersonalVehicle.ini` | active |
+
+Alternatives, not installed: **Scottyus1 Liberty City Dealerships & Garages 1.6** (Nexus 1431, garages + insurance), **GTAMEN00 Ultimate Vehicle Script 1.5** (GTAinside 223377, all-in-one), **Liberty City Vehicle Services 0.1.0** (Nexus 1818, needs SHVDN 1.7.2.0 fork). See [13-personal-vehicles.md](13-personal-vehicles.md).
+
+---
+
 ## Driving
 
 | Mod | Version | Purpose | Path | Status |
 |---|---|---|---|---|
-| Handling **V8** | this repo | feel-first grip/suspension/brake model | `update\common\data\handling.dat` + TLAD/TBoGT | active |
+| Handling **V9** | this repo | feel-first car + bike grip/suspension/brake/lean model | `update\common\data\handling.dat` + TLAD/TBoGT | active |
 | Custom Handling V3 | base archive | the pack's handling (replaced by V8) | same files | replaced |
 | LocalDentIV | 1.2.3 | damage feel | `LocalDentIV.asi` | active |
 | Vehicle Cam Offset IV | 1 | cockpit/chase camera distance | `plugins\VehicleCameraOffsetIV.ini` | active |

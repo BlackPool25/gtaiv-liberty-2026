@@ -197,6 +197,21 @@ File: `scripts\FistfightRandomizer.cs`. Varies unarmed opponents.
 
 ---
 
+## Personal vehicles
+
+Not a single all-in-one; two small mods:
+
+| Mod | Files | Role |
+|---|---|---|
+| IV Car Dealers 1.1.0 | `IVCarDealers.asi`, `car_dealers\` | buy/sell at six showrooms |
+| IV.EFLC_PersonalVehicle 1.1.0.3 | `scripts\IV.EFLC_PersonalVehicle.net.dll` + `.ini` | one persistent personal car per protagonist |
+
+Controls: **E** to start a deal, **Shift+E** to buy/sell, **Backspace** to bargain, **P** to mark/unmark a personal vehicle.
+
+Full details, alternatives and the Scottyus1 garage upgrade: [13-personal-vehicles.md](13-personal-vehicles.md).
+
+---
+
 ## Cameras
 
 ### Vehicle Cam Offset IV

@@ -226,6 +226,8 @@ if it is present. The file name is the pack author's instruction.
 | **Caps Lock** | Focus |
 | **E** (aiming) | shoulder swap (Proper Cover) |
 | **Up arrow** | iFruit |
+| **P** | mark/unmark personal vehicle |
+| **E / Shift+E** | dealership buy/sell (inside a showroom) |
 | **F2** | iFruit video record |
 | **Ctrl+F7** | Project Thunder menu |
 | **F4** | IV-SDK console |

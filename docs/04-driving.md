@@ -1,16 +1,18 @@
-# 04 — Driving: handling V8
+# 04 — Driving: handling V9
 
-V8 is a **feel-first** handling model, not a realism conversion. It is generated from the game's stock values by `scripts/handling-v8.ps1` and written to the three `update\...\handling.dat` files.
+V9 is a **feel-first** model for cars **and bikes**, generated from the game's stock values by `scripts/handling-v9.ps1` and written to the three `update\...\handling.dat` files.
 
-The design target:
+The target:
 
-- high mechanical grip with a **plateau** at the limit, not a cliff
+- high mechanical grip with a **plateau** at the limit
 - neutral balance that **rotates a little, then grips**
-- class-distinct cars (sports / muscle / sedan / SUV / van / truck)
-- **no snap oversteer** on lift or power
+- **no snap oversteer and no high-speed skid**
 - strong but **progressive** brakes
 - less body roll and less bump-launch, without making the car skate
+- bikes that actually turn, lean and stay planted
 - unchanged top speed, power, gears, mass and damage
+
+V9 is a revision of V8 based on driving feedback: the cars still skidded at 100 fps, and bikes were untouched.
 
 ---
 
@@ -18,7 +20,7 @@ The design target:
 
 `handling.dat` car rows are whitespace-separated. Zero-based indices:
 
-| Idx | Label | Meaning | V8 touched |
+| Idx | Label | Meaning | V9 touched |
 |---|---|---|---|
 | 0 | A | handling name | no |
 | 1 | B | mass (kg) | no |
@@ -38,7 +40,7 @@ The design target:
 | 15 | Ts | steering lock (degrees) | **yes** |
 | 16 | Wc+ | traction curve max (peak grip) | **yes** |
 | 17 | Wc- | traction curve min (sliding grip) | **yes** |
-| 18 | Wc- | traction curve lateral (peak slip angle, degrees) | **yes** |
+| 18 | Wc- | traction curve lateral (peak slip, degrees) | **yes** |
 | 19 | Ws+ | traction spring delta max | **yes** (floor) |
 | 20 | Wh | traction bias (front share) | **yes** |
 | 21 | Sf | suspension force (spring rate) | **yes** |
@@ -55,18 +57,18 @@ The design target:
 | 35 | Mhf | handling flags | no |
 | 36 | Ma | animation group | no |
 
-Key engine behaviours that shaped the model:
+Engine facts that shaped the model:
 
-- **Mass only matters in collisions** (per the file's own documentation). It does not normalise spring or grip; a heavy car is not automatically stiffer.
-- There is **no player anti-roll bar**. Body roll is controlled by spring rate, damping and CoM height.
-- `Wc+`/`Wc-` are **friction multipliers**, not Newtons. `Wc lateral` is the slip angle of peak grip in degrees.
-- `Wh` is the **front share of traction**. Above 0.50 = more front grip = oversteer; below = understeer. This is the opposite direction from what many old guides imply.
+- **Mass only matters in collisions.** It does not normalise spring or grip.
+- There is **no player anti-roll bar**. Body roll comes from spring rate, damping and CoM height.
+- `Wc+`/`Wc-` are **friction multipliers**; `Wc lateral` is the slip angle of peak grip in degrees.
+- `Wh` is the **front share of traction**. Above 0.50 = more front grip = oversteer; below = understeer.
 - `Tbb` is the **front share of braking**. 0.5 = equal, 0.65 = front-biased.
-- `Ts` is in degrees in IV (35 = 35°), not the 0.1–2.0 scale of older GTA games.
+- `Ts` is in **degrees** (35 = 35°).
 
 ---
 
-## The model
+## The V9 model
 
 ### 1. Grip: a plateau
 
@@ -75,22 +77,33 @@ peak  = 0.30 × stock_peak  + 0.70 × class_peak
 slide = peak × class_slide_ratio
 ```
 
-`class_slide_ratio` is 0.82–0.87. Stock cars are around 0.75–0.80, which is why they snap when they let go. A high sliding-grip fraction means the car keeps gripping after the peak — it rotates, then catches.
+`class_slide_ratio` is **0.86–0.91**. Stock is ~0.75–0.80, which is why stock cars snap when they let go. A high sliding fraction means the car keeps gripping after the peak — it rotates, then catches.
+
+V9 also raises the peak itself ~5–8 % over V8:
+
+| Class | V9 peak target | V9 slide ratio |
+|---|---|---|
+| super | 1.95 | 0.91 |
+| sports | 1.90 | 0.91 |
+| muscle | 1.74 | 0.89 |
+| sedan | 1.66 | 0.91 |
+| compact | 1.66 | 0.91 |
+| SUV | 1.52 | 0.89 |
+| van | 1.42 | 0.88 |
+| truck | 1.28 | 0.86 |
 
 ### 2. Balance: per drivetrain
 
-`Wh` target:
-
-| Drivetrain | Target | Result |
+| Drivetrain | V9 target | Result |
 |---|---|---|
-| RWD (`Tt ≤ 0.2`) | 0.490 | mild understeer at the limit, no power-snap |
-| AWD | 0.495 | neutral |
-| FWD (`Tt ≥ 0.8`) | 0.510 | counters front wash |
-| Muscle | +0.005 | a little more rotation |
+| RWD (`Tt ≤ 0.2`) | **0.475** | more rear grip; no power-snap |
+| AWD | **0.485** | neutral |
+| FWD (`Tt ≥ 0.8`) | **0.500** | counters front wash |
+| Muscle | +0.005 | a little rotation |
 
-The final value is `0.5 × stock + 0.5 × target`, clamped `0.44–0.56`.
+Final: `0.5 × stock + 0.5 × target`, clamped `0.44–0.56`.
 
-V7 used **0.50–0.52 on every car**, which is why RWD cars felt tail-happy. V8 does not repeat that.
+V9 lowers the RWD target from V8's 0.490 to **0.475**. That is the specific fix for "sports cars oversteer at high speed". V8's uniform 0.50–0.52 was the original mistake; V9 goes further toward rear grip than V8.
 
 ### 3. Chassis: spring + damping + travel
 
@@ -99,11 +112,17 @@ spring = stock_spring × class_spring_mul
 comp   = stock_comp   × class_comp_mul
 reb    = max(stock_reb × 1.10, comp × class_reb_ratio)
 Su     = stock_Su × class_su
-Sl     = stock_Sl × class_sl      (more negative = more droop)
-Ws+    = max(stock_Ws+, 0.17)
+Sl     = stock_Sl × class_sl
+Ws+    = max(stock_Ws+, 0.18)
 ```
 
-Spring multipliers are +16 % to +42 %, not the +55 % that makes a car skip over bumps. Rebound is 1.30–1.40× compression, which is what stops the body floating back up after a bump. Droop travel is increased 8–15 % so the wheel follows dips instead of lifting the body.
+V9 **softens** the chassis relative to V8:
+
+- spring multipliers **1.12–1.30** (V8: 1.16–1.42)
+- compression **1.06–1.18** (V8: 1.08–1.26)
+- rebound ratio **1.18–1.24** (V8: 1.30–1.40)
+
+Why: too much spring and rebound makes the tyres skip over road imperfections and lose contact at 100 fps. The car feels "hard to turn, then skids". Softer springs + rebound keep the tyre loaded. Body roll increases slightly, which in GTA IV actually generates grip through suspension pressure.
 
 ### 4. Height: CoM Z
 
@@ -111,7 +130,7 @@ Spring multipliers are +16 % to +42 %, not the +55 % that makes a car skip over 
 comZ = 0.25 × stock_comZ + 0.75 × class_comZ
 ```
 
-Clamped to `-0.34 … -0.12`. Stock ranges from -0.05 to -0.32; most cars end up around **-0.27 to -0.31**. That is low enough to cut roll and bump-launch, but above the point where GTA starts spinning cars (below roughly -0.34).
+Clamped `-0.34 … -0.12`. Most cars end at **-0.26 to -0.31**. V9 leaves the V8 heights essentially unchanged; the problem was damping, not height.
 
 ### 5. Brakes
 
@@ -120,7 +139,7 @@ brake = 0.25 × stock_brake + 0.75 × class_brake
 bias  = 0.50 × stock_bias  + 0.50 × class_bias
 ```
 
-Stock brake force is 0.15–0.45. V7 used 0.82–0.85, which is close to an on/off switch. V8 lands at **0.52–0.64**, with a 0.64 front bias, so the pedal builds instead of snapping. ABS is already enabled on most cars through the model flags (`0x80` / `ABS_ALT_OPTION`).
+V9 keeps V8's **0.52–0.64** brake force and 0.64 front bias. The pedal builds instead of snapping.
 
 ### 6. Steering
 
@@ -128,42 +147,55 @@ Stock brake force is 0.15–0.45. V7 used 0.82–0.85, which is close to an on/o
 lock = 0.50 × stock_lock + 0.50 × class_lock
 ```
 
-Cars stay at **34–35.5°**, trucks at ~39.5°. The city turning circle is unchanged; the calm at speed comes from the chassis, not from starving the steering.
+Cars stay at **34–35.5°**, trucks ~39.5°. V9 raises the car target by 1° over V8 (35 instead of 34) to help low-speed turn-in without making it twitchy.
 
 ---
 
-## Class targets
+## Class targets (V9)
 
 | Class | Peak grip | Slide ratio | Slip ° | Spring × | Comp × | Rebound × comp | CoM Z | Brake | Bias | Lock | Su × | Sl × |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| super | 1.78 | 0.87 | 11.0 | 1.42 | 1.26 | 1.40 | -0.32 | 0.72 | 0.64 | 33 | 1.08 | 1.15 |
-| sports | 1.72 | 0.86 | 11.5 | 1.40 | 1.24 | 1.40 | -0.31 | 0.70 | 0.64 | 33 | 1.08 | 1.15 |
-| muscle | 1.62 | 0.84 | 12.0 | 1.34 | 1.22 | 1.38 | -0.30 | 0.66 | 0.63 | 34 | 1.06 | 1.12 |
-| sedan | 1.54 | 0.86 | 12.0 | 1.36 | 1.22 | 1.38 | -0.30 | 0.66 | 0.64 | 34 | 1.08 | 1.15 |
-| compact | 1.54 | 0.86 | 11.5 | 1.34 | 1.22 | 1.38 | -0.30 | 0.64 | 0.64 | 34 | 1.08 | 1.15 |
-| SUV | 1.42 | 0.85 | 12.5 | 1.27 | 1.16 | 1.35 | -0.28 | 0.62 | 0.65 | 36 | 1.06 | 1.12 |
-| van | 1.32 | 0.84 | 13.0 | 1.22 | 1.12 | 1.33 | -0.27 | 0.58 | 0.65 | 37 | 1.05 | 1.10 |
-| truck | 1.20 | 0.82 | 13.5 | 1.16 | 1.08 | 1.30 | -0.26 | 0.52 | 0.64 | 39 | 1.04 | 1.08 |
+| super | 1.95 | 0.91 | 12.5 | 1.30 | 1.18 | 1.24 | -0.31 | 0.72 | 0.64 | 35 | 1.08 | 1.15 |
+| sports | 1.90 | 0.91 | 12.5 | 1.28 | 1.16 | 1.24 | -0.30 | 0.70 | 0.64 | 35 | 1.08 | 1.15 |
+| muscle | 1.74 | 0.89 | 12.5 | 1.28 | 1.16 | 1.24 | -0.30 | 0.66 | 0.63 | 35 | 1.06 | 1.12 |
+| sedan | 1.66 | 0.91 | 12.5 | 1.30 | 1.16 | 1.24 | -0.30 | 0.66 | 0.64 | 35 | 1.08 | 1.15 |
+| compact | 1.66 | 0.91 | 12.0 | 1.28 | 1.16 | 1.24 | -0.30 | 0.64 | 0.64 | 35 | 1.08 | 1.15 |
+| SUV | 1.52 | 0.89 | 13.0 | 1.22 | 1.12 | 1.22 | -0.28 | 0.62 | 0.65 | 36 | 1.06 | 1.12 |
+| van | 1.42 | 0.88 | 13.5 | 1.18 | 1.10 | 1.20 | -0.27 | 0.58 | 0.65 | 37 | 1.05 | 1.10 |
+| truck | 1.28 | 0.86 | 14.0 | 1.12 | 1.06 | 1.18 | -0.26 | 0.52 | 0.64 | 39 | 1.04 | 1.08 |
 
-Class is assigned by an explicit name map in the script (sports, muscle, sedan, compact, SUV, van, truck). Bikes, boats, helicopters, planes, trains and novelty vehicles are **skipped**, and their rows are restored to stock.
+Class is assigned by an explicit name map. Bikes get a separate model; see [14-bikes.md](14-bikes.md).
 
 ---
 
 ## Resulting examples
 
-| Car | Grip | Slide | Spring | Rebound | CoM Z | Brake | Bias | Wbias |
-|---|---|---|---|---|---|---|---|---|
-| Admiral (sedan) | 1.20 → 1.44 | 0.95 → 1.24 | 1.6 → 2.18 | 1.0 → 1.68 | -0.20 → -0.275 | 0.22 → 0.55 | 0.645 | 0.480 |
-| Banshee (sports) | 1.50 → 1.65 | 1.20 → 1.42 | 2.0 → 2.80 | 1.6 → 2.43 | -0.18 → -0.278 | 0.45 → 0.64 | 0.645 | 0.480 |
-| Dukes (muscle) | 1.15 → 1.48 | 0.90 → 1.24 | 1.1 → 1.47 | 0.7 → 1.18 | -0.14 → -0.26 | 0.15 → 0.53 | 0.640 | 0.483 |
-| Patriot (SUV) | 1.10 → 1.32 | 0.84 → 1.13 | 1.2 → 1.52 | 0.8 → 1.25 | -0.15 → -0.248 | 0.22 → 0.52 | 0.650 | 0.493 |
-| Benson (truck) | 0.85 → 1.10 | 0.70 → 0.90 | 1.0 → 1.16 | 1.0 → 1.83 | -0.10 → -0.22 | 0.20 → 0.44 | 0.620 | 0.485 |
+| Car | Grip | Slide | Spring | Rebound | CoM Z | Brake | Wbias |
+|---|---|---|---|---|---|---|---|
+| Admiral (sedan) | 1.20 → 1.52 | 0.95 → 1.39 | 1.6 → 2.08 | 1.0 → 1.44 | -0.20 → -0.275 | 0.22 → 0.55 | 0.473 |
+| Banshee (sports) | 1.50 → 1.78 | 1.20 → 1.62 | 2.0 → 2.56 | 1.6 → 2.01 | -0.18 → -0.270 | 0.45 → 0.64 | 0.473 |
+| Comet (sports) | 1.50 → 1.78 | 1.20 → 1.62 | 2.4 → 3.07 | 1.6 → 2.30 | -0.21 → -0.278 | 0.34 → 0.61 | 0.478 |
+| Dukes (muscle) | 1.15 → 1.56 | 0.90 → 1.39 | 1.1 → 1.41 | 0.7 → 1.01 | -0.14 → -0.260 | 0.15 → 0.53 | 0.475 |
+| Patriot (SUV) | 1.10 → 1.39 | 0.84 → 1.24 | 1.2 → 1.46 | 0.8 → 1.09 | -0.15 → -0.248 | 0.22 → 0.52 | 0.488 |
+| Benson (truck) | 0.85 → 1.15 | 0.70 → 0.99 | 1.0 → 1.12 | 1.0 → 1.63 | -0.10 → -0.220 | 0.20 → 0.44 | 0.478 |
+
+### V8 → V9 in one table
+
+| Change | V8 | V9 | Why |
+|---|---|---|---|
+| Sports peak grip | 1.65 | **1.78** | more reserve at speed |
+| Sports sliding grip | 1.42 | **1.62** | no cliff when it slides |
+| Sports spring | 2.80 | **2.56** | let the tyre load |
+| Sports rebound | 2.43 | **2.01** | stop skipping over bumps |
+| RWD Wbias | 0.490 | **0.475** | stop high-speed oversteer |
+| Steering lock | 34 | **35** | easier turn-in |
+| Bikes | stock | **V9 bike model** | turns, leans, doesn't skid |
 
 ---
 
 ## Running the generator
 
-Requirements: PowerShell 5.1, the stock files present at:
+Requirements: PowerShell 5.1, the stock files at:
 
 ```
 %GAME%\common\data\handling.dat
@@ -174,69 +206,53 @@ Requirements: PowerShell 5.1, the stock files present at:
 Run:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\handling-v8.ps1 -Apply
+powershell -NoProfile -ExecutionPolicy Bypass -File .\handling-v9.ps1 -Apply
 ```
 
-Output:
+Expected:
 
 ```
-IV:    98 rows rewritten, 27 special rows restored to stock
-TLAD:   7 rows rewritten, 16 special rows restored to stock
-TBoGT: 10 rows rewritten, 14 special rows restored to stock
-TOTAL: 115 rows
-backup: ...\_BUILD\backup-handling-v8-<timestamp>
+IV:   105 rows rewritten, 7 lean lines rewritten, 20 special rows restored to stock
+TLAD:  23 rows rewritten, 16 lean lines rewritten, 0 special rows restored to stock
+TBoGT: 17 rows rewritten, 7 lean lines rewritten, 7 special rows restored to stock
+TOTAL: 145 rows, 30 lean lines
+backup: ...\_BUILD\backup-handling-v9-<timestamp>
 ```
 
-Targets:
-
-```
-%GAME%\update\common\data\handling.dat
-%GAME%\update\TLAD\common\data\handling.dat
-%GAME%\update\TBoGT\common\data\handling.dat
-```
-
-The script is idempotent: every run recomputes from the stock files, so running it twice does not stack multipliers. To revert, copy the `backup-handling-v8-*` files back.
+The script is idempotent: every run recomputes from the stock files.
 
 ---
 
-## Tuning knobs (edit the `$classes` table)
+## Tuning knobs (cars)
+
+Edit `$classes` in `scripts/handling-v9.ps1`, then re-run.
 
 | Symptom | Change |
 |---|---|
-| Still snaps / spins at the limit | lower `slide` by 0.01–0.02 (e.g. sports 0.86 → 0.84) |
-| Won't rotate, pure understeer | raise `Wbias` target by 0.005–0.01, or lower `slide` slightly |
-| Tail steps out on power | lower `Wbias` by 0.01 on RWD; raise `slide` |
-| Still floats over bumps | raise `reb` by 0.03–0.05 |
-| Skips / harsh over bumps | lower `reb` first, then `comp` |
-| Too much body roll | raise `spring` by 0.03–0.05 |
-| Too stiff / jittery | lower `spring`, then `comp` |
-| Tips over in fast corners | lower `comz` by 0.01 (stop at -0.34) |
-| Brakes too grabby | lower `brake` by 0.03 |
-| Brakes too weak | raise `brake` by 0.03 |
-| Turn-in too sharp / twitchy | lower `slip` by 0.5 |
-| Turn-in lazy | raise `slip` by 0.5 |
-
-Change one thing at a time and re-run. The generator prints sample rows so you can inspect before applying.
+| Still skids at high speed | raise `slide` 0.91 → 0.93; raise `grip` 0.04 |
+| Rear still steps out | lower RWD Wbias target 0.475 → 0.465 |
+| Won't rotate | raise RWD Wbias 0.475 → 0.485 |
+| Still floats over bumps | raise `reb` 0.02–0.04 |
+| Harsh / skips | lower `reb` first, then `comp` |
+| Too much roll | raise `spring` 0.03–0.05 |
+| Too stiff | lower `spring`, then `comp` |
+| Tips over | lower `comz` 0.01 (stop at -0.34) |
+| Brakes grabby | lower `brake` 0.03 |
+| Turn-in lazy | raise `lock` 1–2 |
 
 ---
 
 ## Why no car model packs
 
-This is the most important driving lesson in the repo.
-
-Both tested packs — **GCU (191.7 MB)** and **GTAMEN00 (223.5 MB, 121.8 MB curated)** — crash during/after the world build at:
+Both tested packs — **GCU (191.7 MB)** and **GTAMEN00 (223.5 MB, 121.8 MB curated)** — crash at:
 
 ```
 GTAIV.exe+0x679651   null model lookup
 ```
 
-The evidence points at **traffic/data references to add-on or missing models**, not at the IMG format:
+The cause is traffic/data references to add-on or missing models, not the IMG format. SISCO also brakes the car budget from 200 MB to ~40–112 MB under pressure. A texture-only pack works because it never adds a model.
 
-- rebooting with the pack data but without its IMG still crashes
-- a full `update\pc\models\cdimages\vehicles.img` is the correct override path, and it still crashes
-- SISCO brakes the car budget from 200 MB down to ~40–112 MB under address-space pressure
-
-A texture-only pack works because it replaces WTDs inside existing model archives and never adds a model. The working setup is:
+The working setup:
 
 ```
 update\5a Vehicle Mods\IV_Vehicle_Pack.img          (~50 MB, 138 WTDs, no WFT)
@@ -244,4 +260,4 @@ update\5a Vehicle Mods\TLAD\IV_TLAD_Vehicle_Pack.img
 update\5a Vehicle Mods\TBoGT\IV_TBOGT_Vehicle_Pack.img
 ```
 
-Do not add a `vehicles.img` model archive. Do not replace `vehicles.ide`/`cargrp.dat`/`popcycle.dat` with pack data.
+Do not add a `vehicles.img` model archive or replace `vehicles.ide`/`cargrp.dat`/`popcycle.dat` with pack data.

@@ -18,6 +18,7 @@ Paths use `%GAME%` = the folder containing `GTAIV.exe`.
 | `root\RealityFX.ini` | `%GAME%\RealityFX.ini` |
 | `root\RealityIV_Preset.ini` | `%GAME%\RealityIV_Preset.ini` |
 | `root\RealityIV_Loader.ini` | `%GAME%\RealityIV_Loader.ini` |
+| `root\car_dealers-dealers.conf` | `%GAME%\car_dealers\dealers.conf` |
 
 `root\README.txt` (iFruit), `root\LICENSES.txt` (VI HUD) and `root\ScriptHookDotNet.readme.txt` are reference documentation, not configs to copy.
 
@@ -59,6 +60,7 @@ Paths use `%GAME%` = the folder containing `GTAIV.exe`.
 | `scripts\DynamicScenarios-DynamicScenarios.ini` | `%GAME%\scripts\DynamicScenarios\DynamicScenarios.ini` |
 | `scripts\StopRightThere-config.ini` | `%GAME%\scripts\StopRightThere\config.ini` |
 | `scripts\WardrobeOutfits-Settings.txt` | `%GAME%\scripts\WardrobeOutfits\Settings.txt` |
+| `scripts\IV.EFLC_PersonalVehicle.ini` | `%GAME%\scripts\IV.EFLC_PersonalVehicle.ini` |
 
 ## IV-SDK .NET
 

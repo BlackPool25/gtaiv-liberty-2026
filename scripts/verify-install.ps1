@@ -107,6 +107,13 @@ Test-ConfigValue "plugins\LibertyLoadout.ini" "^\s*EnableWeaponWheel\s+FALSE\b" 
 Test-ConfigValue "plugins\LibertyLoadout.ini" "^\s*EnableRadioWheel\s+TRUE\b" "Liberty radio wheel on"
 Test-ConfigValue "scripts\Gunplay.ini" "^\s*Wheel\s*=\s*1\b" "Gunplay weapon wheel on"
 
+Write-Host "Personal vehicles" -ForegroundColor Cyan
+Test-File "IVCarDealers.asi" 100000 "IV Car Dealers"
+Test-File "car_dealers\dealers.csv" 50 "dealership data"
+Test-File "scripts\IV.EFLC_PersonalVehicle.net.dll" 5000 "personal vehicle script"
+Test-ConfigValue "car_dealers\dealers.conf" "^\s*price_rate_sell\s*=\s*0\.7\b" "dealer sell rate 0.7"
+Test-ConfigValue "car_dealers\dealers.conf" "^\s*show_icons\s*=\s*true\b" "dealer icons on"
+
 Write-Host "Weather and audio" -ForegroundColor Cyan
 Test-File "plugins\ProjectThunderCE.asi" 100000 "Project Thunder CE"
 Test-ConfigValue "plugins\ProjectThunderCE.ini" "^\s*Enabled=1\b" "Thunder enabled"
@@ -128,13 +135,15 @@ if (Test-Path -LiteralPath $handling) {
     if ($bad -eq 0) { Write-Result "PASS" ("handling rows: " + $rows.Count + ", all 37 columns") }
     else { Write-Result "FAIL" ("handling rows with wrong column count: " + $bad) }
 }
+Test-ConfigValue "update\common\data\handling.dat" "^\s*NRG900\s+250\s+9\s+85\s+0\s+0\s+-0\.16\s+0\s+5\s+0\.25\s+1\s+150\s+0\.72\s+0\.8\s+0\.6\s+42\s+1\.85\b" "bike V9 profile (NRG900)"
 
 Write-Host "Logs (last session)" -ForegroundColor Cyan
 Test-LogLine "GTAIV_d3d9.log" "DXVK: v3\.1\.1" "DXVK 3.1.1"
 Test-LogLine "DLSS-IV.log" "FusionFix: GTAIV\.EFLC\.FusionFix\.asi v5\.1\.2\.0 loaded" "FusionFix 5.1.2"
 Test-LogLine "DLSS-IV.log" "render scale: Quality \(1\): 1707x960 -> 2560x1440" "FSR render scale"
 Test-LogLine "plugins\SISCO.prev.log" "SISCO 1\.0\.8" "SISCO 1.0.8"
-Test-LogLine "ScriptHookDotNet.log" "DONE! 15 valid scripts found!" "15 scripts loaded"
+Test-LogLine "ScriptHookDotNet.log" "DONE! (15|16) valid scripts found!" "scripts loaded"
+Test-LogLine "ScriptHookDotNet.log" "PersonalVehicle" "personal vehicle script (after next boot)"
 Test-LogLine "plugins\ProjectThunderCE.log" "Project Thunder CE 1\.9" "Project Thunder 1.9"
 Test-LogLine "plugins\OnyxOak.ExtraNightShadows.log" "STARTUP_FAILURE" "Liberty's Shadows known failure (expected)"
 

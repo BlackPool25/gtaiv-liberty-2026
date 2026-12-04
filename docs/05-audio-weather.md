@@ -89,6 +89,51 @@ If droplets are too busy: lower `MaxDrops`/`MaxMovingDrops` to 900. If they are 
 
 ---
 
+## Bike engine sounds
+
+Two `.ivaud` engine banks were replaced in `update\pc\audio\sfx\streamed_vehicles.rpf`:
+
+| Bank | Used by | Mod | Author |
+|---|---|---|---|
+| `1000_racebike` | NRG900 | NRG900 Sport Sound | Predrag_Nakic |
+| `600_streetbike` | PCJ | Classic Motorbike Sound (PCJ-600) | Alester / A.R. Scorpion |
+
+Sources:
+
+- <https://www.gtainside.com/en/gta4/mods/192102-nrg900-sport-sound-mod/>
+- <https://www.gtainside.com/gta4/bikes/motorcycles/208617-classic-motorbike-sound-pcj-600>
+
+The game maps engine audio from the **GameName** column in `vehicles.ide`:
+
+| Vehicle | GameName | Bank |
+|---|---|---|
+| NRG900 | `NRG900` | `1000_racebike` |
+| PCJ | `PCJ` | `600_streetbike` |
+| Bobber | `BOBBER` | `chopper_1` |
+| Hellfury | `HELLFURY` | `chopper_2` |
+| Zombie | `ZOMBIE` | `chopper_1` |
+| Sanchez | `SANCHEZ` | `sanchez` |
+| Faggio | `FAGGIO` | `moped` |
+
+Injection was done with openrage (writes into `update`, the folder FusionFix loads):
+
+```powershell
+openrage --game "$GAME" put "1000_racebike.ivaud" `
+  "pc/audio/sfx/streamed_vehicles.rpf/streamed_vehicles/1000_racebike"
+openrage --game "$GAME" put "600_streetbike.ivaud" `
+  "pc/audio/sfx/streamed_vehicles.rpf/streamed_vehicles/600_streetbike"
+```
+
+Backup: `_BUILD\backup-bikesounds-20261204-073947\streamed_vehicles.rpf`.
+
+Both entries were extracted after writing and hash-checked against the source `.ivaud` files. The RPF grew from 29,425,664 to 30,197,760 bytes; RPF7 handles the appended entries.
+
+TLAD/TBoGT bikes (Bati, Double, Hakuchou, Akuma, Vader) use their own GameNames and keep their stock audio. The same method works on `bati`, `double`, `hakuch`, `akuma`, `vader` if you want to replace those too. Do not change their GameName just to borrow the NRG sound — it also changes the displayed vehicle name.
+
+Full bike details: [14-bikes.md](14-bikes.md).
+
+---
+
 ## Radio
 
 **Radio Restoration** is installed as:

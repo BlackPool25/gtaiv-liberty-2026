@@ -21,6 +21,11 @@ Versions are taken from the running logs, config headers, or the mod's own files
 | HD Weapons Pack | 1.0.0 | Nexus 967 |
 | LocalDentIV | 1.2.3 | Nexus 1567 |
 | Liberty's Shadows | 2.1.0 | `OnyxOak.ExtraNightShadows.log`: `candidate=2.1.0` |
+| IV Car Dealers | 1.1.0 | GTAinside 200014 file name / changelog |
+| IV.EFLC_PersonalVehicle | 1.1.0.3 | GTAinside archive `IV.EFLC_PersonalVehicle_v1.1.0.3.zip` |
+| NRG900 Sport Sound | 2023 | GTAinside 192102 archive |
+| Classic Motorbike Sound (PCJ) | 2025 | GTAinside 208617 archive |
+| Handling V9 | this repo | generator output: 145 rows + 30 lean lines |
 | Solitude 3 | 1.1.5 | build notes |
 | VolumetricLights | 2.00 | build notes |
 | Vehicle Cam Offset IV | 1 | Nexus 1417 |

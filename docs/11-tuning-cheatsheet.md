@@ -24,9 +24,11 @@ One table for "I want to change X". All paths are relative to `%GAME%`.
 
 | Want | File | Key |
 |---|---|---|
-| grip / slide / springs / CoM / brakes | `scripts\handling-v8.ps1` | `$classes` table, then re-run |
+| grip / slide / springs / CoM / brakes | `scripts\handling-v9.ps1` | `$classes` table, then re-run |
+| bike grip / spring / lock / CoM | `scripts\handling-v9.ps1` | `$bikes` table |
+| bike lean / MaxLean / StickLean | `scripts\handling-v9.ps1` | `$leanSport`, `$leanCruiser` |
 | per-car exception | same | add/edit the name map |
-| revert | `_BUILD\backup-handling-v8-*` | copy back |
+| revert | `_BUILD\backup-handling-v9-*` | copy back |
 
 See [04-driving.md](04-driving.md) for the symptom → knob table.
 
@@ -39,6 +41,8 @@ See [04-driving.md](04-driving.md) for the symptom → knob table.
 | indoor muffle | same | `InteriorMuffle` |
 | explosion distance | same | `MinDistanceToPlayer` |
 | rumble | same | `[Rumble] Strength`, `MaxDistance` |
+| NRG/PCJ engine sound | `update\pc\audio\sfx\streamed_vehicles.rpf` | replace `1000_racebike` / `600_streetbike` with openrage |
+| bike sound too loud/quiet | `vehicles.ide` GameName | swap to another bike bank (changes the display name) |
 
 ## UI and weapons
 
@@ -76,6 +80,16 @@ See [04-driving.md](04-driving.md) for the symptom → knob table.
 | wardrobe prices | `scripts\WardrobeOutfits\Settings.txt` | `Price.*`, `EnableVans` |
 | bank | `scripts\VIBank.ini` | `Cap`, `CardPayment` (VI HUD scripts are off) |
 | VI HUD | `scripts\VIHud.ini` | `Enabled` (script is `.off`) |
+
+## Personal vehicles
+
+| Want | File | Key |
+|---|---|---|
+| buy price | `car_dealers\dealers.conf` | `price_rate_buy` |
+| sell price | same | `price_rate_sell` |
+| map icons | same | `show_icons` |
+| personal-vehicle key | `scripts\IV.EFLC_PersonalVehicle.ini` | `Key` |
+| blip name / colour | same | `BlipName`, `BlipColor` |
 
 ## Streaming
 
