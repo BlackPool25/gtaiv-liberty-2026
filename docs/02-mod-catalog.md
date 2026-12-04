@@ -97,8 +97,8 @@ Every component in the build, with the path it occupies, its config, and whether
 
 | Mod | Version | Author / source | Purpose | Install path | Config | Status |
 |---|---|---|---|---|---|---|
-| IV Car Dealers | **1.1.0** | SixStarKing · <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers> | buy/sell at six showrooms | `%GAME%\IVCarDealers.asi`, `%GAME%\car_dealers\` | `car_dealers\dealers.conf` | active |
-| IV.EFLC_PersonalVehicle | **1.1.0.3** | SnakeSwagger · <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/211016-iv-eflc-personalvehicle> | one persistent personal vehicle per protagonist | `%GAME%\scripts\IV.EFLC_PersonalVehicle.net.dll` | `scripts\IV.EFLC_PersonalVehicle.ini` | active |
+| IV Car Dealers | **1.1.0** | SixStarKing - <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers> | buy/sell at six showrooms | `%GAME%\IVCarDealers.asi.off` | `car_dealers\dealers.conf` | **DISABLED - crashes 0xC0000005 at +0x21C3** |
+| IV.EFLC_PersonalVehicle | **1.1.0.3** | SnakeSwagger - <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/211016-iv-eflc-personalvehicle> | one persistent personal vehicle per protagonist | `%GAME%\scripts\IV.EFLC_PersonalVehicle.net.dll` | `scripts\IV.EFLC_PersonalVehicle.ini` | active |
 
 Alternatives, not installed: **Scottyus1 Liberty City Dealerships & Garages 1.6** (Nexus 1431, garages + insurance), **GTAMEN00 Ultimate Vehicle Script 1.5** (GTAinside 223377, all-in-one), **Liberty City Vehicle Services 0.1.0** (Nexus 1818, needs SHVDN 1.7.2.0 fork). See [13-personal-vehicles.md](13-personal-vehicles.md).
 

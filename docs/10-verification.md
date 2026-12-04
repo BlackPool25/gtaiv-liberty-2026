@@ -107,8 +107,8 @@ Do this once after a rebuild, in a **new game** or a safehouse save.
 | 12 | Handbrake turn | rear rotates, car catches |
 | 13 | Night + rain | droplets, streetlights, no black sky |
 | 14 | Ctrl+F7 → storm | bolt flashes, thunder is directional and not muffled |
-| 15 | Buy a car at Grotti (**E**, **Shift+E**) | price shows, purchase completes, wanted star clears |
-| 16 | Press **P**, then reload | personal vehicle blip; car returns at its saved spot |
+| 15 | Dealership check | **skip** — `IVCarDealers.asi` is disabled after a crash |
+| 16 | Steal any car, press **P**, then reload | personal vehicle blip; car returns at its saved spot |
 | 17 | Ride an NRG900 | turns and leans; sport-bike engine note |
 | 18 | Ride a PCJ | turns; classic street-bike note |
 | 19 | Save and reload | scripts reload, no crash |

@@ -31,7 +31,7 @@ flowchart TD
 | **Core hook** | `GTAIV.EFLC.FusionFix.asi` | CE fixes, `update/` overlay, frame cap, shadows, post FX |
 | **Memory** | `SISCO.asi` | streaming budget, audio slots, address-space brake |
 | **Script hosts** | `ScriptHook.dll`, `ScriptHookDotNet.asi`, `IVSDKDotNet.asi` | `.cs` and `.ivsdk.dll` execution |
-| **Plugins** | Liberty Loadout, Thunder, Volumetric, IVLod, Rain, Onyx, VehicleCam, ProperCover, Plates, LocalDent, IV Car Dealers | their own hooks/render passes |
+| **Plugins** | Liberty Loadout, Thunder, Volumetric, IVLod, Rain, Onyx, VehicleCam, ProperCover, Plates, LocalDent | their own hooks/render passes |
 | **Scripts** | Gunplay, iFruit, DynamicScenarios, ChopShop, StopRightThere, GreetTauntRob, LootDrop, VRegen, Wardrobe, SpeedoMeter, WeaponRecoil, FPS, Euphoria, Fighting, Fistfight, PersonalVehicle | gameplay, UI, audio triggers, vehicle ownership |
 | **Data** | `update\common\data`, `update\pc`, episode folders | handling, timecyc, vehicles, textures, audio |
 | **Content packs** | `update\0 ... 10`, `Various Fixes`, `VanillaHighResRoads` | world textures, maps, characters |
@@ -66,7 +66,7 @@ This order is why **FusionFix must be installed before SISCO and DLSS-IV**, and 
 | MoveImprove / ModernDynamicCamera | IV-SDK .NET |
 | DynamicScenarios / StopRightThere / GreetTauntRob / ChopShop | ScriptHookDotNet |
 | LocalDentIV | ASI loader + stock vehicle models |
-| IV Car Dealers | ASI loader |
+| IV Car Dealers | **disabled** — crashed at `+0x21C3`; ASI renamed `.off` |
 | IV.EFLC_PersonalVehicle | ScriptHookDotNet 1.7.x |
 | Proper Cover / VehicleCam | ASI loader + FusionFix |
 
@@ -100,7 +100,7 @@ Two mods can bind the same key. The active owner:
 | Caps Lock | Gunplay Focus | `FocusKey = 20` |
 | Q in a car | Liberty Loadout radio wheel / Gunplay items | context-dependent |
 | E while aiming | Proper Cover shoulder swap | `ProperCoverandDrive-By.ini` |
-| E / Shift+E in a showroom | IV Car Dealers | dealership area only |
+| E / Shift+E in a showroom | **disabled** (IV Car Dealers `.off`) | crash at `+0x21C3` |
 | P | PersonalVehicle | `IV.EFLC_PersonalVehicle.ini` |
 | Up arrow | iFruit | `iFruitOS.cs` |
 | Ctrl+F7 | Project Thunder | mod menu |

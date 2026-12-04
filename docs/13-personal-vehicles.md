@@ -1,17 +1,42 @@
 # 13 — Personal vehicles: buying and owning
 
-The build uses two small, complementary mods rather than one large all-in-one:
+**Current state (2026-12-04): the dealership is disabled.** `IVCarDealers.asi` crashed `GTAIV.exe` three times with `0xC0000005` at `IVCarDealers.asi+0x21C3` (Windows Application Error, 13:09 / 13:54 / 14:18). It is renamed `IVCarDealers.asi.off`. The personal-vehicle script remains active, so you can still steal a car and press **P**; buying/selling is offline until a stable dealer mod is installed.
+
+The build was designed around two small mods:
 
 | Mod | Version | Role | Files |
 |---|---|---|---|
-| **IV Car Dealers** | 1.1.0 | buy and sell at the in-game dealerships | `IVCarDealers.asi`, `car_dealers\` |
+| **IV Car Dealers** | 1.1.0 | buy and sell at the in-game dealerships — **disabled** | `IVCarDealers.asi.off`, `car_dealers\` |
 | **IV.EFLC_PersonalVehicle** | 1.1.0.3 | mark one car per protagonist as personal; it persists | `scripts\IV.EFLC_PersonalVehicle.net.dll`, `.ini` |
 
-Both are public downloads and both are tested on **CE 1.2.0.59**. The personal-vehicle script explicitly states it was tested with **ScriptHookDotNet 1.7.1.8**, which is the version in this build.
+The personal-vehicle script is public and explicitly states it was tested with **ScriptHookDotNet 1.7.1.8**, which is the version in this build.
 
 ---
 
-## Buying and selling — IV Car Dealers
+## Crash — IV Car Dealers 1.1.0
+
+Windows Application Error:
+
+```
+Faulting application name: GTAIV.exe, version: 1.2.0.59
+Faulting module name: IVCarDealers.asi, version: 0.0.0.0
+Exception code: 0xc0000005
+Fault offset: 0x000021c3
+```
+
+It happened at 13:09, 13:54 and 14:18 on 2026-12-04, after the mod was installed. The ASI is now `.off`.
+
+`car_dealers\dealers.conf` has `show_icons = false` for any future re-test. If you want to try it again, rename the ASI back, keep icons off, and test near one showroom only. If it faults at `+0x21C3` again, it is the mod, not the config.
+
+**Stable alternatives, not installed:**
+
+- **Scottyus1 Liberty City Dealerships & Garages 1.6** — <https://www.nexusmods.com/gta4/mods/1431> (Nexus login; 41 KB; CE-tested).
+- **GTAMEN00 Ultimate Vehicle Script 1.5** — <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/223377-gtamen00-ultimate-vehicle-script> (public; enable only Dealers + Registration/Garages).
+- **Dealerships - Purchase a Personal Vehicle** — <https://www.nexusmods.com/gta4/mods/1573> (Nexus login; simpler).
+
+---
+
+## Buying and selling — IV Car Dealers (currently disabled)
 
 Source: <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers>
 
@@ -125,19 +150,21 @@ Researched options:
 
 | Option | Version | Dealerships | Garages | Insurance | Persistence | Public download | Risk |
 |---|---|---|---|---|---|---|---|
-| **IV Car Dealers + PersonalVehicle** (installed) | 1.1.0 / 1.1.0.3 | yes | no | no | yes (position, condition) | yes | low |
+| **IV Car Dealers + PersonalVehicle** | 1.1.0 / 1.1.0.3 | yes | no | no | yes (position, condition) | yes | **dealership crashes — disabled; PersonalVehicle active** |
 | Liberty City Dealerships & Garages (Scottyus1) | 1.6 | 6 | 9 purchasable | no | yes | **Nexus login** | low |
 | GTAMEN00 Ultimate Vehicle Script | 1.5 | 6 | yes | yes | yes (20 cars) | yes | medium–high (608 KB all-in-one, many modules) |
 | Liberty City Vehicle Services | 0.1.0 | yes | yes | yes | yes | Nexus login | high (requires SHVDN 1.7.2.0 fork) |
 | LastCar | — | no | no | no | yes (one car) | Nexus login | very low |
 
-The installed pair was chosen because:
+The pair was chosen because:
 
 - both are **public** and **CE-tested**;
 - the personal-vehicle script was tested on exactly **SHVDN 1.7.1.8**;
 - no new ScriptHook host, no model pack, no extra IMG;
 - the total footprint is ~250 KB, not 600 KB of AI-written all-in-one;
 - the dealership mod is C++ and independent of the .NET script layer.
+
+**Outcome:** the personal-vehicle half works; the dealership half crashes at `IVCarDealers.asi+0x21C3`. It is disabled. Only the personal-vehicle script is active now.
 
 It does **not** add garages or insurance. If you want those, see the upgrade path below.
 
@@ -205,7 +232,7 @@ It was not installed here because it is a large, new, AI-assisted all-in-one and
 ## Files added by this page
 
 ```
-IVCarDealers.asi
+IVCarDealers.asi.off
 car_dealers\dealers.csv
 car_dealers\dealers.conf
 scripts\IV.EFLC_PersonalVehicle.net.dll

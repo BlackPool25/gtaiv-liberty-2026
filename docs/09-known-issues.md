@@ -319,6 +319,40 @@ Backup: `_BUILD\backup-gunplay-wheel-20261204-102812\Gunplay.cs`.
 
 This is the weapon wheel only. Liberty Loadout's separate `0xC0000005` at `0x0153A89C` is the radio path and is unchanged.
 
+## 18. IV Car Dealers crashes (disabled)
+
+**Symptom**
+
+`GTAIV.exe` dies with `0xC0000005` in `IVCarDealers.asi`:
+
+```
+Faulting module name: IVCarDealers.asi, version: 0.0.0.0
+Exception code: 0xc0000005
+Fault offset: 0x000021c3
+```
+
+Windows Application Error recorded it at **13:09, 13:54 and 14:18** on 2026-12-04.
+
+**Cause**
+
+The dealership ASI, not the personal-vehicle script and not the 4 GB streaming limit. `IVCarDealers.asi` is v1.1.0 and faulted at the same offset every time.
+
+**Fix applied**
+
+- `IVCarDealers.asi` → **`IVCarDealers.asi.off`**
+- `car_dealers\dealers.conf` → `show_icons = false`
+- `IV.EFLC_PersonalVehicle.net.dll` stays active, so **P** still marks/restores a personal car.
+
+**If you want buying back**
+
+Use one of these instead of re-enabling IV Car Dealers:
+
+- **Scottyus1 Liberty City Dealerships & Garages 1.6** — <https://www.nexusmods.com/gta4/mods/1431>
+- **GTAMEN00 Ultimate Vehicle Script 1.5** — <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/223377-gtamen00-ultimate-vehicle-script> (enable Dealers + Registration/Garages only)
+- **Dealerships - Purchase a Personal Vehicle** — <https://www.nexusmods.com/gta4/mods/1573>
+
+Backup: `_BUILD\backup-ivcardealers-crash-20261204-143308`.
+
 ## Rollback order
 
 If the game stops booting, remove one thing at a time in this order:

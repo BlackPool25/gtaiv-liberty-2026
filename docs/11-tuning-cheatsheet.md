@@ -86,9 +86,9 @@ See [04-driving.md](04-driving.md) for the symptom → knob table.
 
 | Want | File | Key |
 |---|---|---|
-| buy price | `car_dealers\dealers.conf` | `price_rate_buy` |
-| sell price | same | `price_rate_sell` |
-| map icons | same | `show_icons` |
+| buy price (**dealership disabled**) | `car_dealers\dealers.conf` | `price_rate_buy` |
+| sell price (**dealership disabled**) | same | `price_rate_sell` |
+| map icons (**keep false**) | same | `show_icons` |
 | personal-vehicle key | `scripts\IV.EFLC_PersonalVehicle.ini` | `Key` |
 | blip name / colour | same | `BlipName`, `BlipColor` |
 

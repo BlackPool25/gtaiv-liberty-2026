@@ -111,11 +111,12 @@ Test-ConfigValue "scripts\Gunplay.ini" "^\s*Wheel\s*=\s*1\b" "Gunplay items whee
 Test-ConfigValue "scripts\Gunplay.ini" "^\s*WheelKey\s*=\s*117\b" "Gunplay items wheel F6"
 
 Write-Host "Personal vehicles" -ForegroundColor Cyan
-Test-File "IVCarDealers.asi" 100000 "IV Car Dealers"
+Test-File "IVCarDealers.asi.off" 100000 "IV Car Dealers disabled after crash"
+if (Test-Path (Join-Path $GameDir "IVCarDealers.asi")) { Write-Result "WARN" "IVCarDealers.asi is active (known crash at +0x21C3)" } else { Write-Result "PASS" "IVCarDealers.asi off" }
 Test-File "car_dealers\dealers.csv" 50 "dealership data"
 Test-File "scripts\IV.EFLC_PersonalVehicle.net.dll" 5000 "personal vehicle script"
 Test-ConfigValue "car_dealers\dealers.conf" "^\s*price_rate_sell\s*=\s*0\.7\b" "dealer sell rate 0.7"
-Test-ConfigValue "car_dealers\dealers.conf" "^\s*show_icons\s*=\s*true\b" "dealer icons on"
+Test-ConfigValue "car_dealers\dealers.conf" "^\s*show_icons\s*=\s*false\b" "dealer icons off (crash workaround)"
 
 Write-Host "Weather and audio" -ForegroundColor Cyan
 Test-File "plugins\ProjectThunderCE.asi" 100000 "Project Thunder CE"

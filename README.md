@@ -6,7 +6,7 @@ The goal is a **vanilla-faithful Liberty City** with modern presentation, modern
 
 | | |
 |---|---|
-| **Snapshot** | 2026-12-04 07:42 (personal vehicles + V9 bikes installed) |
+| **Snapshot** | 2026-12-04 14:33 (dealership disabled after a crash; personal vehicle still active) |
 | **Game** | GTA IV: The Complete Edition 1.2.0.59 (Steam), 32-bit LAA, 4 GB address space |
 | **Base pack** | Liberty Drag-and-Drop — *Faithful Complete Edition* (23.11.2026 hotfix) |
 | **Hardware** | Ryzen 5 7600 · Radeon RX 7900 GRE 16 GB · 32 GB RAM · 2560×1440 @ 170 Hz |
@@ -27,7 +27,7 @@ The goal is a **vanilla-faithful Liberty City** with modern presentation, modern
 | **Visuals** | Solitude 3 timecycle, VolumetricLights 2.00, IVLodLights, Fusion Rain Droplets |
 | **Weather** | Project Thunder CE 1.9 (toned down), Radio Restoration |
 | **UI / weapons** | Gunplay 1.4 (wheel, reticles, Focus), Liberty Loadout 0.21 (radio wheel), iFruit Phone 1.2.3, HD Weapons Pack 1.0.0, Speedometer, FPS counter |
-| **Personal vehicles** | IV Car Dealers 1.1.0 (buy/sell) + IV.EFLC_PersonalVehicle 1.1.0.3 (own/persist) |
+| **Personal vehicles** | IV.EFLC_PersonalVehicle 1.1.0.3 (own/persist) + IV Car Dealers 1.1.0 (buy/sell, **disabled** — it crashes) |
 | **Gameplay** | Dynamic Scenarios, ChopShop, Stop Right There, Greet/Taunt/Rob, LootDrop, Proper Cover & Drive-By, MoveImprove, LocalDentIV, Weapon Recoil |
 | **World** | Liberty Drag-and-Drop texture/map archive: characters, roads, glass, vegetation, graffiti, interiors, pedestrians, city plates, HD map |
 | **Vehicles** | Vanilla models only + texture-only vehicle pack (`5a Vehicle Mods`, ~50 MB) + custom handling V8 |
@@ -63,7 +63,7 @@ This is the part most mod lists get wrong. These are the **live** states from th
 | Component | State | Why |
 |---|---|---|
 | Gunplay 1.4 items wheel | **ON** | `WheelKey = 117` (F6), `PadWheel = 0x0080` (R3); `ScanPeds` patched 2026-12-04 |
-| IV Car Dealers | **ON** | `IVCarDealers.asi` + `car_dealers\` |
+| IV Car Dealers | **DISABLED** | `IVCarDealers.asi.off` — crashes `0xC0000005` at `+0x21C3` |
 | Personal vehicle | **ON** | `scripts\IV.EFLC_PersonalVehicle.net.dll`; press **P** |
 | Bike engine sounds | **ON** | `1000_racebike` and `600_streetbike` replaced in `streamed_vehicles.rpf` |
 | Liberty Loadout weapon wheel | **ON** | `EnableWeaponWheel TRUE`, `Theme Modern`, `WeaponIcons Color` — Tab/LB |

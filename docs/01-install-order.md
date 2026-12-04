@@ -219,25 +219,18 @@ Files are installed (`VIMinimap.asi`, `VIMinimap\`, `update\pc\textures\vihud.wt
 
 ### 4.7 Personal vehicles
 
-Two small mods, not one big all-in-one:
+The personal-vehicle script is active; the dealership is disabled:
 
 | File | Destination | Source |
 |---|---|---|
-| `IVCarDealers.asi` | `%GAME%\` | <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers> |
-| `car_dealers\dealers.csv` | `%GAME%\car_dealers\` | same |
-| `car_dealers\dealers.conf` | `%GAME%\car_dealers\` | same |
 | `IV.EFLC_PersonalVehicle.net.dll` | `%GAME%\scripts\` | <https://www.gtainside.com/gta4/mods/script-mods-e-g-lua-and-asi/211016-iv-eflc-personalvehicle> |
 | `IV.EFLC_PersonalVehicle.ini` | `%GAME%\scripts\` | same |
+| `IVCarDealers.asi.off` | `%GAME%\` | <https://www.gtainside.com/en/gta4/mods/200014-iv-car-dealers> — **disabled, crashes at `+0x21C3`** |
+| `car_dealers\dealers.csv` / `dealers.conf` | `%GAME%\car_dealers\` | same |
 
-Enable dealership icons and a fair sell rate in `car_dealers\dealers.conf`:
+`car_dealers\dealers.conf` keeps `show_icons = false` for any future re-test.
 
-```ini
-price_rate_buy = 1.0
-price_rate_sell = 0.7
-show_icons = true
-```
-
-Controls: **E** to start a deal, **Shift+E** to buy/sell, **Backspace** to bargain, **P** to mark/unmark a personal vehicle.
+Controls: **P** marks/unmarks a personal vehicle. **E / Shift+E** dealership buying is offline until a stable dealer mod is installed (Scottyus1 1431, GTAMEN00 1.5, or Dealerships 1573 — see [13-personal-vehicles.md](13-personal-vehicles.md)).
 
 Details and the upgrade path to Scottyus1's garages: [13-personal-vehicles.md](13-personal-vehicles.md).
 
